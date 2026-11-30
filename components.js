@@ -130,6 +130,8 @@ export const icon = {
   alert: (s) => I('<path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18h.01"/>', s),
   refresh: (s) => I('<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>', s),
   orgv: (s) => I('<rect x="8" y="2.5" width="8" height="5" rx="1"/><path d="M12 7.5v13M12 12h4M12 17h4M12 21h4"/><rect x="16" y="10" width="5" height="4" rx="1"/><rect x="16" y="15" width="5" height="4" rx="1"/>', s),
+  expand: (s) => I('<path d="M14 4h6v6"/><path d="M10 20H4v-6"/><path d="M20 4l-7 7"/><path d="M4 20l7-7"/>', s),
+  collapse: (s) => I('<path d="M20 10h-6V4"/><path d="M4 14h6v6"/><path d="M14 10l7-7"/><path d="M10 14l-7 7"/>', s),
   orbit: (s) => I('<circle cx="12" cy="12" r="2.5"/><circle cx="12" cy="12" r="8.5" stroke-dasharray="2 3"/><circle cx="19" cy="8" r="1.6"/><circle cx="6" cy="17" r="1.6"/>', s),
   play: (s) => I('<path d="M8 5.5v13l10.5-6.5z"/>', s),
   pause: (s) => I('<path d="M8 5v14M16 5v14"/>', s),
@@ -505,7 +507,7 @@ export const sourceOfTruth = (pid, { span = 'half' } = {}) => { const all = PROJ
 export const emptyInline = (title, desc, action = '') => `<div style="${st({ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: G.inline, padding: `${SP.s8} 0` })}"><p style="${H.h4}">${esc(title)}</p><p style="${H.b2m}">${esc(desc)}</p>${action}</div>`;
 export const guardrail = ({ q, reason, team = 'd-hmi', person = 'p027', kind = 'unknown' }) => `
   ${aiSummary({ q, a: reason, sources: 0, label: kind === 'blocked' ? 'Kith can\'t answer this' : 'Not enough to answer' })}
-  ${card('Ask a person instead', `<p style="${H.b2m}">${kind === 'blocked' ? 'Kith doesn\'t answer questions about personal details, private messages, politics or opinions about people.' : 'Nothing in Aster\'s connected tools answers this yet. These people are most likely to know.'}</p><div style="${st({ display: 'flex', gap: G.inline, marginTop: SP.s12, flexWrap: 'wrap' })}">${btn('Message ' + PEOPLE[person].name, { action: 'person:' + person, iconL: icon.slack(16) })}${btn('Post in ' + TEAMS[team].channel, { kind: 'secondary' })}</div>`, { span: 'full' })}`;
+  ${card('Ask a person instead', `<p style="${H.b2m}">${kind === 'blocked' ? 'Kith doesn\'t answer questions about personal details, private messages, politics or opinions about people.' : 'Nothing in Aster\'s connected tools answers this yet. Your manager or your team\'s channel can point you the right way.'}</p><div style="${st({ display: 'flex', gap: G.inline, marginTop: SP.s12, flexWrap: 'wrap', justifyContent: 'flex-end' })}">${btn('Post in ' + TEAMS[team].channel, { kind: 'secondary', action: 'channel:' + team })}${btn('Message ' + PEOPLE[person].name, { action: 'contact:' + person + ':slack', iconL: icon.slack(16) })}</div>`, { span: 'full' })}`;
 
 // ---------- company placeholder (spec pending from Devyani) ----------
 
@@ -588,7 +590,7 @@ export function homePanel() {
   const teamIds = [me.manager, ...Object.keys(PEOPLE).filter((k) => PEOPLE[k].team === me.team && k !== ME && k !== me.manager)].filter(Boolean).slice(0, 4);
   const rel = (id) => (AROUND[ME].find((a) => a[0] === id) || [])[1];
   return bento([
-    `<div style="${st({ gridColumn: '1 / -1', display: 'flex', flexDirection: 'column', gap: G.inline, padding: `${SP.s8} 0 ${SP.s4}` })}"><h1 style="${H.h2}">Good afternoon, ${esc(me.name.split(' ')[0])}</h1><p style="${H.b2}">Ask about anyone or anything at Aster. All answers come from information you can open.</p></div>`,
+    `<div style="${st({ gridColumn: '1 / -1', display: 'flex', flexDirection: 'column', gap: G.inline, padding: `${SP.s8} 0 ${SP.s4}` })}"><h1 style="${H.h2}">Good afternoon, ${esc(me.name.split(' ')[0])}</h1><p style="${H.b2}">Ask about anyone or anything at Aster. All answers come from information you have access to.</p></div>`,
     card('Recent questions', `<ul style="${st({ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: G.group })}">${HOME.topQuestions.map((q, i, a) => refRow(esc(q), '', i === a.length - 1, 40, `<span style="${st({ color: T.ink, display: 'flex', flex: 'none' })}">${icon.search(16)}</span>`, 'ask:' + q)).join('')}</ul>`, { span: 'half' }),
     card('Your team', teamRow(team.id) + personList(teamIds.map((id, i) => personRow(id, { size: 32, sub: rel(id) || '', last: i === teamIds.length - 1 })).join('')), { span: 'half' }),
     card('Project updates', `<ol style="${st({ listStyle: 'none', margin: 0, padding: 0, position: 'relative' })}"><span aria-hidden="true" style="${st({ position: 'absolute', left: '9px', top: '8px', bottom: '8px', width: '2px', background: T.hair2 })}"></span>${HOME.recent.map((r, i) => `<li style="${st({ position: 'relative', paddingLeft: SP.s24, paddingBottom: SP.s12 })}"><span aria-hidden="true" style="${st({ position: 'absolute', left: '5px', top: '6px', width: '10px', height: '10px', borderRadius: '50%', background: i === 0 ? T.ink : T.surface, border: '2px solid ' + T.ink, boxSizing: 'border-box' })}"></span><button type="button" data-action="${r.project ? 'project:' + r.project : 'team:' + r.team}" style="${st({ border: 'none', background: 'none', padding: 0, cursor: 'pointer', textAlign: 'left', display: 'flex', flexDirection: 'column', gap: G.text })}"><span style="${H.h4}">${esc(r.title)}</span><span style="${H.cap}">${esc(r.project ? PROJECTS[r.project].name : TEAMS[r.team].name)} · ${fmtShort(r.date)} · ${esc(PEOPLE[r.by].name)}</span></button></li>`).join('')}</ol>`, { span: 'full' }),
@@ -617,18 +619,21 @@ export function topBar({ q = '', suggestOpen = false, suggestions = [], page = '
 // Zoom in, zoom out and fit sit in the corner. Home gives the map 75% of the width.
 // Map pane. Home: 2D whole company or 3D, with play/pause for the 3D spin. Answer pages: two views of the answer's subject,
 // a vertical org chart of their team and a circle chart centred on them. The subject is primary; "You" is secondary.
-export function mapPane({ dim = '3d', view = 'person', subject = '', play = true, highlight = [], hover = '', wide = false, zoom = 1 } = {}) {
+export function mapPane({ dim = '3d', view = 'person', subject = '', play = true, highlight = [], hover = '', wide = false, zoom = 1, size = 'normal', legendOpen = false } = {}) {
+  // Minimized: a slim rail with one button to bring the map back; the panel takes the full width.
+  if (size === 'min') return `<aside aria-label="Kithmap, hidden" class="k-map k-map-min" style="${st({ width: '64px', minWidth: '64px', flex: 'none', borderRight: '1px solid ' + T.hair, background: T.canvas, display: 'flex', flexDirection: 'column', alignItems: 'center', padding: `${G.map} 0`, boxSizing: 'border-box' })}">${iconBtn(icon.expand(18), 'Show the map', { action: 'mapsize:normal' })}</aside>`;
   const toggles = wide
     ? `${segmented([{ key: '3d', icon: icon.cube(18), label: '3D map of the company' }, { key: '2d', icon: icon.orbit(18), label: 'Circle chart around you' }], dim, { action: 'dim', aria: 'Map view', iconOnly: true })}${toggleButton({ on: false, label: dim === '3d' ? (play ? 'Pause the spin' : 'Play the spin') : 'Spin is only in 3D', action: dim === '3d' ? 'play' : '', icon: play && dim === '3d' ? icon.pause(18) : icon.play(18), disabled: dim !== '3d' })}`
     : segmented([{ key: 'person', icon: icon.orbit(18), label: 'Circle chart around ' + (PEOPLE[subject] ? PEOPLE[subject].name.split(' ')[0] : 'you') }, { key: 'org', icon: icon.orgv(18), label: 'Team org chart' }], view, { action: 'view', aria: 'Map view', iconOnly: true });
-  const tools = `<div class="k-maptools" style="${st({ display: 'flex', alignItems: 'center', gap: G.inline, flexWrap: 'wrap' })}">${toggles}<span style="margin-left:auto;display:inline-flex">${zoomControl()}</span></div>`;
+  const sizeBtns = `${wide && dim === '3d' ? iconBtn(icon.refresh(18), 'Reset the view', { action: 'map-reset' }) : ''}${size === 'max' ? iconBtn(icon.collapse(18), 'Restore the map size (Esc)', { action: 'mapsize:normal' }) : iconBtn(icon.expand(18), 'Expand the map to full width', { action: 'mapsize:max' })}${size === 'max' ? '' : iconBtn(icon.chevL(18), 'Hide the map', { action: 'mapsize:min' })}`;
+  const tools = `<div class="k-maptools" style="${st({ display: 'flex', alignItems: 'center', gap: G.inline, flexWrap: 'wrap' })}">${toggles}<span style="${st({ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', gap: G.inline })}">${zoomControl()}${sizeBtns}</span></div>`;
   const body = mapVisual({ dim, view, subject, highlight, hover, wide });
   const status = wide ? (dim === '3d' ? '' : 'You in the middle, then your team, the teams you work with, and outside teams. Hover a dot or a name for details') : '';
-  return `<aside aria-label="Kithmap" class="k-map ${wide ? 'k-map-home' : 'k-map-answer'}" style="${st({ width: wide ? '75%' : '25%', minWidth: '300px', flex: 'none', borderRight: '1px solid ' + T.hair, background: T.canvas, display: 'flex', flexDirection: 'column', gap: G.inner, padding: G.map, boxSizing: 'border-box' })}">
+  return `<aside aria-label="Kithmap" class="k-map ${wide ? 'k-map-home' : 'k-map-answer'}${size === 'max' ? ' k-map-max' : ''}" style="${st({ width: size === 'max' ? '100%' : wide ? '75%' : '25%', minWidth: '300px', flex: 'none', borderRight: '1px solid ' + T.hair, background: T.canvas, display: 'flex', flexDirection: 'column', gap: G.inner, padding: G.map, boxSizing: 'border-box' })}">
     ${tools}
     <div style="${st({ flex: 1, minHeight: wide ? '560px' : '520px', position: 'relative', overflow: 'hidden', borderRadius: '20px' })}">
-      <div data-map data-zoom="${zoom}" style="${st({ position: 'absolute', inset: 0, overflowX: 'hidden', overflowY: wide || zoom > 1 ? 'hidden' : 'auto' })}"><div data-zoom-inner style="${st(wide ? { position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' } : { minHeight: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' })}">${body}</div></div>
-      ${wide ? legend(1.45) : ''}
+      <div data-map data-zoom="${zoom}" tabindex="0" role="group" aria-roledescription="map" aria-label="${wide && dim === '3d' ? '3D map of Aster. Left and right arrows turn it, Home resets the view, Tab moves between departments, Enter brings one to the front.' : 'Map. Plus and minus zoom; the people are listed in the org chart for screen readers.'}" style="${st({ position: 'absolute', inset: 0, overflowX: 'hidden', overflowY: wide || zoom > 1 ? 'hidden' : 'auto' })}"><div data-zoom-inner style="${st(wide ? { position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' } : { minHeight: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' })}">${size === 'max' && !wide ? `<div style="${st({ width: '100%', maxWidth: view === 'org' ? '560px' : '820px', margin: '0 auto' })}">${body}</div>` : body}</div></div>
+      ${wide ? legend(1.45, legendOpen) : ''}
     </div>
     ${status ? `<p style="${st({ fontFamily: T.body, fontSize: '12px', lineHeight: '16px', color: T.dim, margin: 0 })}">${status}</p>` : ''}
     <div class="k-sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">${orgChart(highlight)}</div>
@@ -637,8 +642,8 @@ export function mapPane({ dim = '3d', view = 'person', subject = '', play = true
 // The SVG fills the box and keeps its shape, so nothing is cut off at the top or bottom. On home the legend sits at the bottom
 // and the data is centred in the box on its own.
 const SVG_FIT = (wide) => wide ? 'display:block;width:100%;height:calc(100% - 112px);flex:none' : 'display:block;width:100%;height:auto;flex:none';
-export function mapVisual({ dim = '3d', view = 'person', subject = '', highlight = [], hover = '', wide = false, rot } = {}) {
-  if (wide) { const size = 900, fs = 1.45; return dim === '3d' ? map3d(highlight, rot, size, { center: false, fs, hover }) : radial(highlight, hover, size, fs, ME); }
+export function mapVisual({ dim = '3d', view = 'person', subject = '', highlight = [], hover = '', wide = false, rot, t = 0 } = {}) {
+  if (wide) { const size = 900, fs = 1.45; return dim === '3d' ? map3d(highlight, rot, size, { center: false, fs, hover, t }) : radial(highlight, hover, size, fs, ME); }
   const subj = PEOPLE[subject] ? subject : (highlight.find((k) => PEOPLE[k]) || ME);
   return view === 'person' ? radial(highlight, hover, 320, 1, subj) : orgTree(subj, hover);
 }
@@ -646,22 +651,24 @@ export function mapVisual({ dim = '3d', view = 'person', subject = '', highlight
 export function orgTree(subject, hover = '') {
   const t = TEAMS[PEOPLE[subject].team]; const d = DEPTS[t.dept];
   const ids = Object.keys(PEOPLE).filter((k) => PEOPLE[k].team === t.id).sort((a, b) => { const rank = (k) => (k === t.lead ? 0 : k === subject ? 1 : k === ME ? 2 : 3); return rank(a) - rank(b) || PEOPLE[a].name.localeCompare(PEOPLE[b].name); });
-  const W = 320, top = 84, rowH = 56, H = top + ids.length * rowH + 8; const sx = 36;
+  const W = 320, top = 84, rowH = 68, H = top + ids.length * rowH + 8; const sx = 36;
   const font = 'Plus Jakarta Sans, DM Sans, sans-serif';
   const cut = (x, n) => (x.length > n ? x.slice(0, n - 1) + '…' : x);
   const pos = {};
   const rows = ids.map((id, i) => {
     const p = PEOPLE[id]; const y = top + i * rowH + rowH / 2; const x = sx + 32; pos[id] = [x, y];
     const isS = id === subject, isMe = id === ME, lead = id === t.lead;
-    const r = isS ? 14 : 10;
-    const ring = isS ? `<circle cx="${x}" cy="${y}" r="${r + 5}" fill="none" stroke="${T.ink}" stroke-width="2.5"/>` : isMe ? `<circle cx="${x}" cy="${y}" r="${r + 4}" fill="none" stroke="${T.ink}" stroke-width="1.5" stroke-dasharray="3 3"/>` : '';
-    const name = (isMe ? 'You · ' : '') + p.name;
-    const card = isS ? `<rect x="${x + 22}" y="${y - 22}" width="${W - x - 26}" height="44" rx="12" fill="${T.surface}" stroke="${T.ink}" stroke-width="1.5"/>` : '';
-    return `<path d="M${sx} ${y} H${x - r}" stroke="${T.hair2}" stroke-width="1.5" fill="none"/>${card}<g data-action="person:${id}" data-hover="${id}" class="k-node" role="button" tabindex="0" aria-label="${esc(p.name)}, ${esc(p.role)}${isS ? ', in this answer' : ''}${isMe ? ', you' : ''}" style="cursor:pointer">${ring}<circle class="k-dot" cx="${x}" cy="${y}" r="${r}" fill="${t.hue}" stroke="${isS ? T.ink : T.surface}" stroke-width="2"/><rect x="${x + 20}" y="${y - 22}" width="${W - x - 24}" height="44" fill="transparent"/><text x="${x + 32}" y="${y - 3}" font-family="DM Sans, sans-serif" font-size="${isS ? 14 : 13}" font-weight="${isS ? 600 : isMe ? 500 : 400}" fill="${isS || isMe ? T.ink : T.muted}">${esc(cut(name, isS ? 24 : 28))}</text><text x="${x + 32}" y="${y + 13}" font-family="${font}" font-size="11" fill="${T.dim}">${esc(cut((lead ? 'Lead · ' : '') + p.role, 34))}</text></g>`;
+    // Every row: a 10px node; the selected one gets a solid ink ring. A 12px gap (G.inner) sits between the node and the card,
+    // and every row's text starts at the same edge as the card's padding.
+    const r = 10, ringR = r + 5, gap = 12, cardX = x + ringR + gap, tx = cardX + 12;
+    const ring = isS ? `<circle cx="${x}" cy="${y}" r="${ringR}" fill="none" stroke="${T.ink}" stroke-width="2"/>` : isMe ? `<circle cx="${x}" cy="${y}" r="${r + 4}" fill="none" stroke="${T.ink}" stroke-width="1.5" stroke-dasharray="3 3"/>` : '';
+    const name = (isMe ? 'You · ' : '') + p.name; const nm = cut(name, 26);
+    const card = isS ? `<rect x="${cardX}" y="${y - 28}" width="${W - cardX - 4}" height="56" rx="12" fill="${T.surface}" stroke="${T.ink}" stroke-width="1.5"/>` : '';
+    return `<path d="M${sx} ${y} H${x - r}" stroke="${T.hair2}" stroke-width="1.5" fill="none"/>${card}<g data-action="person:${id}" class="k-node k-org-row" role="button" tabindex="0" aria-label="${esc(p.name)}, ${p.online ? 'online' : 'offline'}, ${esc(p.role)}, ${esc(p.city || '')} ${localTime(id)} ${p.tz}${isS ? ', in this answer' : ''}${isMe ? ', you' : ''}" style="cursor:pointer">${ring}<circle cx="${x}" cy="${y}" r="${r}" fill="${t.hue}" stroke="${T.surface}" stroke-width="2"/><rect x="${x - ringR}" y="${y - 28}" width="${W - x + ringR - 4}" height="56" fill="transparent"/><text x="${tx}" y="${y - 9}" font-family="DM Sans, sans-serif" font-size="13" font-weight="${isS || isMe ? 500 : 400}" fill="${isS || isMe ? T.ink : T.muted}">${esc(nm)}<tspan dx="2" dy="-5" font-size="12" fill="${p.online ? T.mintMuted : T.offline}" aria-hidden="true">●</tspan></text><text x="${tx}" y="${y + 7}" font-family="${font}" font-size="11" fill="${T.dim}">${esc(cut((lead ? 'Lead · ' : '') + p.role, 33))}</text><text x="${tx}" y="${y + 21}" font-family="${font}" font-size="11" fill="${T.dim}">${esc(cut((p.city || '') + ' · ' + localTime(id) + ' · ' + p.tz, 38))}</text></g>`;
   }).join('');
   const head = `<text x="${sx - 12}" y="18" font-family="${font}" font-size="11" fill="${T.dim}">${esc(d ? d.name : 'Aster')}</text><rect x="${sx - 16}" y="28" width="${Math.min(W - sx, t.name.length * 8.4 + 52)}" height="36" rx="18" fill="${T.surface}" stroke="${T.hair}"/><circle cx="${sx + 2}" cy="46" r="6" fill="${t.hue}"/><text x="${sx + 16}" y="51" font-family="DM Sans, sans-serif" font-size="14" font-weight="500" fill="${T.ink}">${esc(t.name)}</text>`;
   const spine = `<path d="M${sx} 64 V${top + (ids.length - 1) * rowH + rowH / 2}" stroke="${T.hair2}" stroke-width="1.5" fill="none"/>`;
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(t.name)} org chart: ${ids.length} people, ${esc(PEOPLE[subject].name)} highlighted" style="${SVG_FIT(false)}">${head}${spine}${rows}${hover && pos[hover] ? tooltip(pos[hover][0], pos[hover][1], hover, W, 1) : ''}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(t.name)} org chart: ${ids.length} people, ${esc(PEOPLE[subject].name)} highlighted" style="${SVG_FIT(false)}">${head}${spine}${rows}</svg>`;
 }
 
 function orgChart(hl) {
@@ -678,8 +685,10 @@ const tooltip = (x, y, id, S, fs) => {
   const w = 220 * fs, h = 76 * fs; const lx = Math.min(Math.max(x - w / 2, 4), S - w - 4); const ly = y < S / 2 ? y + 16 : y - h - 16;
   const name = team ? team.name : p.name; const nm = name.length > 26 ? name.slice(0, 25) + '…' : name;
   const sub = team ? `${team.size} people · Lead: ${p.name}` : p.role; const subT = sub.length > 34 ? sub.slice(0, 33) + '…' : sub;
-  const mark = team ? `<rect x="${lx + 12}" y="${ly + 12 * fs}" width="${10 * fs}" height="${10 * fs}" rx="${3 * fs}" fill="${team.hue}"/>` : `<circle cx="${lx + 12 + 4 * fs}" cy="${ly + 17 * fs}" r="${4 * fs}" fill="${p.online ? T.online : T.offline}"><title>${p.online ? 'Online' : 'Offline'}</title></circle>`;
-  return `<g aria-hidden="true" class="k-hovercard" pointer-events="none"><rect x="${lx}" y="${ly + 4}" width="${w}" height="${h}" rx="12" fill="rgba(17,17,17,0.08)"/><rect x="${lx}" y="${ly}" width="${w}" height="${h}" rx="12" fill="${T.surface}" stroke="${T.hair}"/>${mark}<text x="${lx + 12 + 16 * fs}" y="${ly + 22 * fs}" font-family="DM Sans, sans-serif" font-size="${13 * fs}" font-weight="500" fill="${T.ink}">${esc(nm)}</text><text x="${lx + 12}" y="${ly + 42 * fs}" font-family="Plus Jakarta Sans, DM Sans, sans-serif" font-size="${12 * fs}" fill="${T.muted}">${esc(subT)}</text><text x="${lx + 12}" y="${ly + 61 * fs}" font-family="Plus Jakarta Sans, DM Sans, sans-serif" font-size="${11 * fs}" fill="${T.dim}">${esc((team ? team.city : p.city) || p.city || '')} · ${localTime(p.id)} · ${p.tz}</text></g>`;
+  const mark = team ? `<rect x="${lx + 12}" y="${ly + 12 * fs}" width="${10 * fs}" height="${10 * fs}" rx="${3 * fs}" fill="${team.hue}"/>` : '';
+  // Online dot: right after the name, raised to its top corner.
+  const dot = team ? '' : `<tspan dx="${2 * fs}" dy="${-5 * fs}" font-size="${12 * fs}" fill="${p.online ? T.online : T.offline}">●</tspan>`;
+  return `<g aria-hidden="true" class="k-hovercard" pointer-events="none"><rect x="${lx}" y="${ly + 4}" width="${w}" height="${h}" rx="12" fill="rgba(17,17,17,0.08)"/><rect x="${lx}" y="${ly}" width="${w}" height="${h}" rx="12" fill="${T.surface}" stroke="${T.hair}"/>${mark}<text x="${lx + 12 + (team ? 16 * fs : 0)}" y="${ly + 22 * fs}" font-family="DM Sans, sans-serif" font-size="${13 * fs}" font-weight="500" fill="${T.ink}">${esc(nm)}${dot}</text><text x="${lx + 12}" y="${ly + 42 * fs}" font-family="Plus Jakarta Sans, DM Sans, sans-serif" font-size="${12 * fs}" fill="${T.muted}">${esc(subT)}</text><text x="${lx + 12}" y="${ly + 61 * fs}" font-family="Plus Jakarta Sans, DM Sans, sans-serif" font-size="${11 * fs}" fill="${T.dim}">${esc((team ? team.city : p.city) || p.city || '')} · ${localTime(p.id)} · ${p.tz}</text></g>`;
 };
 // 2D, centered on you: your team, people you work with, then leads across the company.
 // Teams someone works with. Close: teams in their department, or on the same projects. Outside: other departments' teams
@@ -720,7 +729,8 @@ export function radial(hl = [], hover = '', S = 320, fs = 1, me = ME) {
     ${lines}${ring3.map((id) => teamDot(id, true)).join('')}${ring2.map((id) => teamDot(id, false)).join('')}${[...ring1, me].map(person).join('')}${ringLabel(58, short(myTeam.name))}${ringLabel(104, mine ? 'Teams you work with' : 'Teams ' + fn + ' works with')}${ringLabel(146, 'Outside teams')}${labelIds.map((id) => sideLabel(pos[id][0], pos[id][1], short(nameOf(id)), S, fs, c, rad(id), id)).join('')}${hover && pos[hover] ? tooltip(pos[hover][0], pos[hover][1], hover, S, fs) : ''}
   </svg>`;
 }
-const legend = (fs) => `<div class="k-legend" style="${st({ position: 'absolute', left: 0, right: 0, bottom: 0, zIndex: 1, display: 'grid', gridTemplateColumns: `repeat(auto-fit, minmax(${fs > 1 ? 150 : 128}px, 1fr))`, gap: `${G.inline} ${G.inner}`, padding: `0 ${SP.s8} ${SP.s8}`, width: '100%', boxSizing: 'border-box' })}">${Object.values(DEPTS).map((d) => `<span style="${st({ display: 'inline-flex', alignItems: 'center', gap: G.group, fontFamily: T.body, fontSize: (12 * Math.min(fs, 1.1)) + 'px', color: T.muted })}">${swatch(d.hue, 10, 3)}${esc(d.name)}</span>`).join('')}</div>`;
+// Colour key: hidden behind a ··· button in the map's bottom-left corner; it opens as a menu-surface popover above it.
+const legend = (fs, open = false) => `<div class="k-legend-wrap" style="${st({ position: 'absolute', left: SP.s8, bottom: SP.s8, zIndex: 2 })}">${open ? `<div class="k-legend" role="dialog" aria-label="Colour key" style="${st({ position: 'absolute', left: 0, bottom: '44px', ...surface('menu'), padding: SP.s12, display: 'grid', gridTemplateColumns: 'repeat(2, max-content)', gap: `${G.inline} ${SP.s20}` })}">${Object.values(DEPTS).map((d) => `<span style="${st({ display: 'inline-flex', alignItems: 'center', gap: G.inline, whiteSpace: 'nowrap' })};${H.b2}">${swatch(d.hue, 10, 3)}${esc(d.name)}</span>`).join('')}</div>` : ''}${iconBtn(icon.more(18), open ? 'Hide the colour key' : 'Show the colour key', { action: 'legend' })}</div>`;
 // 2D, whole company: one circle per department sized by headcount, a dot per person.
 export function orgBubbles(hl = [], hover = '', S = 320, fs = 1) {
   const depts = Object.values(DEPTS).sort((a, b) => b.size - a.size);
@@ -739,30 +749,71 @@ export function orgBubbles(hl = [], hover = '', S = 320, fs = 1) {
   return `<svg viewBox="0 0 ${S} ${24 * fs + rh * 2 + 8}" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Aster by department: one circle per department sized by headcount, one dot per person" style="${SVG_FIT(fs > 1)}">${out.join('')}${labels}${hover && pos[hover] ? tooltip(pos[hover][0], pos[hover][1], hover, S, fs) : ''}</svg>`;
 }
 // 3D: department clusters on a ring, projected. Centered on you: your department faces front.
-export function map3d(hl = [], rot, S = 320, { center = false, fs = 1, hover = '' } = {}) {
+// 3D map: departments on a slowly turning globe. Each department is a halo sized by headcount, with a dashed ring that
+// turns; its people are dots inside. Dashed arcs flow between departments that share projects (thicker = more projects).
+// Hover a department to light up its arcs and dim the rest; click it to turn it to the front. Depth fades what's behind.
+const SHARED = (() => { const m = {}; Object.values(PROJECTS).forEach((p) => { const ds = [...new Set((p.teams || []).map((t) => TEAMS[t] && TEAMS[t].dept).filter(Boolean))]; ds.forEach((a, i) => ds.slice(i + 1).forEach((b) => { const k = [a, b].sort().join('|'); m[k] = (m[k] || 0) + 1; })); }); return m; })();
+export function map3d(hl = [], rot, S = 320, { center = false, fs = 1, hover = '', t = 0 } = {}) {
   const c = S / 2, f = S / 320; const depts = Object.values(DEPTS);
   const myDept = PEOPLE[ME].dept; const mi = depts.findIndex((d) => d.id === myDept);
   if (rot === undefined) rot = center ? Math.PI / 2 - (mi / depts.length) * Math.PI * 2 : 0.6;
-  const pts = [];
+  const hd = hover.startsWith('d:') ? hover.slice(2) : '';
+  const pts = []; const centers = {}; const size = {}; const labels = [];
   depts.forEach((d, di) => {
     const theta = (di / depts.length) * Math.PI * 2; const phi = di % 2 ? 0.45 : -0.3;
     const tx = Math.cos(theta) * Math.cos(phi), ty = Math.sin(phi), tz = Math.sin(theta) * Math.cos(phi);
-    pts.push({ kind: 'dept', d, x: tx, y: ty, z: tz });
-    const members = Object.keys(PEOPLE).filter((k) => PEOPLE[k].dept === d.id);
+    const members = Object.keys(PEOPLE).filter((k) => PEOPLE[k].dept === d.id); size[d.id] = members.length;
+    const hr = 0.17 + 0.06 * Math.sqrt(members.length / 40);
+    centers[d.id] = { x: tx, y: ty, z: tz, r: hr };
+    pts.push({ kind: 'dept', d, x: tx, y: ty, z: tz, r: hr });
     const show = members.filter((k) => hl.includes(k) || k === ME || PEOPLE[k].level !== 'individual').concat(members.filter((k) => PEOPLE[k].level === 'individual' && !hl.includes(k) && k !== ME).slice(0, 14));
-    show.forEach((m, j) => { const a = j * 2.399963; const rr = 0.26 * Math.sqrt((j + 0.5) / show.length); pts.push({ kind: 'p', id: m, d, x: tx + rr * Math.cos(a), y: ty + rr * Math.sin(a), z: tz + 0.08 * Math.sin(a + 1) }); });
+    show.forEach((m, j) => { const a = j * 2.399963 + t * 0.05; const rr = hr * 0.74 * Math.sqrt((j + 0.5) / show.length); pts.push({ kind: 'p', id: m, d, x: tx + rr * Math.cos(a), y: ty + rr * Math.sin(a), z: tz + 0.08 * Math.sin(a + 1) }); });
   });
-  const proj = (p) => { const x = p.x * Math.cos(rot) - p.z * Math.sin(rot); const z = p.x * Math.sin(rot) + p.z * Math.cos(rot); const s = 1 / (1.9 - z * 0.6); return { X: c + x * 150 * f * s * 1.4, Y: c + p.y * 150 * f * s * 1.4, z, s }; };
+  const proj = (p) => { const x = p.x * Math.cos(rot) - p.z * Math.sin(rot); const z = p.x * Math.sin(rot) + p.z * Math.cos(rot); const s = 1 / (1.9 - z * 0.6); return { X: c + x * 172 * f * s * 1.4, Y: c + p.y * 172 * f * s * 1.4, z, s }; };
   const drawn = pts.map((p) => ({ ...p, ...proj(p) })).sort((a, b) => a.z - b.z);
-  const focusDept = (d) => (center ? d.id === myDept : true);
-  return `<svg viewBox="0 0 ${S} ${S}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="3D map of Aster's departments${center ? ', your department in front' : ''}. The org chart list is available to screen readers." style="${SVG_FIT(fs > 1)}" data-3d>
-    <ellipse cx="${c}" cy="${c + 6}" rx="${150 * f}" ry="${44 * f}" fill="none" stroke="${T.hair2}" stroke-dasharray="2 4"/>
-    ${drawn.map((p) => { const front = p.z > -0.1; const depth = Math.max(0, Math.min(1, (p.z + 1) / 2)); let op = hl.length ? (p.kind === 'p' && hl.includes(p.id) ? 1 : 0.15 + 0.2 * depth) : 0.18 + 0.82 * Math.pow(depth, 1.4); if (p.kind === 'dept') return `<g style="opacity:${hl.length ? Math.max(0.25, op) : op}"><circle cx="${p.X}" cy="${p.Y}" r="${44 * f * p.s}" fill="${p.d.hue}" fill-opacity="0.18" stroke="${p.d.hue}" stroke-opacity="0.7"/>${depth > 0.45 ? `<text x="${p.X}" y="${p.Y - 48 * f * p.s}" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="${Math.max(10, 13 * fs * p.s * 1.4)}" font-weight="500" fill="${T.ink}">${esc(p.d.name)}</text>` : ''}</g>`; const on = hl.includes(p.id) || p.id === ME; return `<circle data-action="person:${p.id}" data-hover="${p.id}" cx="${p.X}" cy="${p.Y}" r="${(on ? 7 : 4.6) * p.s * 1.4 * Math.max(1, fs * 0.9)}" fill="${p.d.hue}" stroke="${on ? T.ink : p.d.hue}" stroke-width="${on ? 2.2 : 1.2}" class="k-dot" style="opacity:${op};cursor:pointer"/>`; }).join('')}
-    ${(() => { const me = drawn.find((p) => p.id === ME); return me ? nodeLabel(me.X, me.Y, 'You', S, fs, false) : ''; })()}
-    ${(() => { const h = hover && drawn.find((p) => p.id === hover); return h ? tooltip(h.X, h.Y, hover, S, fs) : ''; })()}
+  const depthOf = (z) => Math.max(0, Math.min(1, (z + 1) / 2));
+  const dim = (id) => (hd ? id !== hd : false);
+  // Floor: two orbit rings and faint spokes out to each department, like an embedding projector's axes.
+  const floor = `<ellipse cx="${c}" cy="${c + 6}" rx="${172 * f}" ry="${50 * f}" fill="none" stroke="${T.hair2}" stroke-dasharray="2 4"/><ellipse cx="${c}" cy="${c + 6}" rx="${110 * f}" ry="${32 * f}" fill="none" stroke="${T.hair}" stroke-dasharray="1 5"/>` +
+    depts.map((d) => { const q = proj(centers[d.id]); return `<line x1="${c}" y1="${c + 6}" x2="${q.X}" y2="${q.Y}" stroke="${T.hair}" stroke-width="1" stroke-opacity="${0.25 + 0.5 * depthOf(q.z)}"/>`; }).join('');
+  // Shared-project arcs: bowed above the line between two departments; the dashes flow slowly while the map plays.
+  const arcs = Object.entries(SHARED).map(([k, n]) => { const [a, b] = k.split('|'); if (!centers[a] || !centers[b]) return ''; const A = proj(centers[a]), B = proj(centers[b]); const mx = (A.X + B.X) / 2, my = (A.Y + B.Y) / 2 - Math.hypot(B.X - A.X, B.Y - A.Y) * 0.28; const on = hd && (a === hd || b === hd); const op = hd ? (on ? 0.95 : 0.06) : 0.22 + 0.5 * depthOf((A.z + B.z) / 2); const da = DEPTS[a]; return `<path d="M${A.X} ${A.Y} Q${mx} ${my} ${B.X} ${B.Y}" fill="none" stroke="${on ? T.ink : da.hue}" stroke-width="${(on ? 1.6 : 1) + Math.min(3, n * 0.6)}" stroke-linecap="round" stroke-dasharray="${3 * f} ${6 * f}" stroke-dashoffset="${-t * 14}" opacity="${op}"/>`; }).join('');
+  const body = drawn.map((p) => {
+    const depth = depthOf(p.z); const faded = dim(p.d.id);
+    let op = hl.length ? (p.kind === 'p' && hl.includes(p.id) ? 1 : 0.15 + 0.2 * depth) : 0.18 + 0.82 * Math.pow(depth, 1.4);
+    if (faded) op *= 0.25;
+    if (p.kind === 'dept') {
+      const R = (p.r / 0.26) * 46 * f * p.s; const hv = hd === p.d.id; const gid = 'g' + p.d.id.replace(/[^a-z0-9]/gi, '');
+      const wth = Object.entries(SHARED).filter(([k]) => k.split('|').includes(p.d.id)).map(([k]) => DEPTS[k.split('|').find((z) => z !== p.d.id)].name);
+      labels.push({ x: p.X, y: p.Y - R * 1.14 - 6 * f, z: p.z, t: p.d.name, fz: Math.max(10, 13 * fs * p.s * 1.4), show: depth > 0.45 || hv, hv });
+      return `<g data-hover="d:${p.d.id}" data-action="focus-dept:${p.d.id}" tabindex="0" role="button" aria-label="${esc(p.d.name)}: ${size[p.d.id]} people. ${wth.length ? 'Shares projects with ' + esc(wth.join(', ')) + '.' : 'No shared projects.'} Press Enter to bring it to the front." class="k-dept" style="opacity:${hl.length ? Math.max(0.25, op) : op};cursor:pointer"><defs><radialGradient id="${gid}"><stop offset="0" stop-color="${p.d.hue}" stop-opacity="0.42"/><stop offset="0.7" stop-color="${p.d.hue}" stop-opacity="0.14"/><stop offset="1" stop-color="${p.d.hue}" stop-opacity="0"/></radialGradient></defs><circle cx="${p.X}" cy="${p.Y}" r="${R * 1.35}" fill="url(#${gid})"/><circle cx="${p.X}" cy="${p.Y}" r="${R}" fill="${p.d.hue}" fill-opacity="${hv ? 0.24 : 0.12}" stroke="${p.d.hue}" stroke-opacity="0.75" stroke-width="${hv ? 2 : 1}"/><circle cx="${p.X}" cy="${p.Y}" r="${R * 1.14}" fill="none" stroke="${hv ? T.ink : p.d.hue}" stroke-width="${hv ? 1.4 : 1}" stroke-dasharray="${1.5 * f} ${5 * f}" stroke-dashoffset="${t * 8}" stroke-linecap="round" opacity="0.8"/></g>`;
+    }
+    const on = hl.includes(p.id) || p.id === ME; const r = (on ? 7 : 4.6) * p.s * 1.4 * Math.max(1, fs * 0.9);
+    return `<circle data-action="person:${p.id}" data-hover="${p.id}" cx="${p.X}" cy="${p.Y}" r="${r}" fill="${p.d.hue}" stroke="${on ? T.ink : p.d.hue}" stroke-width="${on ? 2.2 : 1.2}" class="k-dot" style="opacity:${op};cursor:pointer"/>`;
+  }).join('');
+  const me = drawn.find((p) => p.id === ME);
+  // Department names: nearest first; a name that would overlap a nearer one (or the You label) is left off until it turns closer.
+  const boxes = me ? [[me.X - 30 * fs, me.Y - 44 * fs, me.X + 30 * fs, me.Y - 10 * fs]] : [];
+  const nameLayer = labels.filter((l) => l.show).sort((a, b) => (b.hv - a.hv) || (b.z - a.z)).map((l) => {
+    const w = l.t.length * l.fz * 0.56; let x = Math.min(Math.max(l.x, w / 2 + 4), S - w / 2 - 4); const bx = [x - w / 2 - 4, l.y - l.fz, x + w / 2 + 4, l.y + 4];
+    if (boxes.some((b) => bx[0] < b[2] && b[0] < bx[2] && bx[1] < b[3] && b[1] < bx[3])) return ''; boxes.push(bx);
+    return `<text x="${x}" y="${l.y}" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="${l.fz}" font-weight="500" fill="${T.ink}" paint-order="stroke" stroke="${T.canvas}" stroke-width="3" pointer-events="none">${esc(l.t)}</text>`;
+  }).join('');
+  const pulse = me ? (() => { const k = (t * 0.6) % 1; const r0 = 7 * me.s * 1.4 * Math.max(1, fs * 0.9); return `<circle cx="${me.X}" cy="${me.Y}" r="${r0 + k * 22 * f * fs}" fill="none" stroke="${T.ink}" stroke-width="1.2" opacity="${(1 - k) * 0.5}" pointer-events="none"/>`; })() : '';
+  const tip = (() => { if (hd) { const q = proj(centers[hd]); return deptTip(q.X, q.Y, hd, S, fs, size[hd]); } const h = hover && drawn.find((p) => p.id === hover); return h ? tooltip(h.X, h.Y, hover, S, fs) : ''; })();
+  return `<svg viewBox="0 0 ${S} ${S}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="3D map of Aster's departments${center ? ', your department in front' : ''}, with arcs between departments that share projects. The org chart list is available to screen readers." style="${SVG_FIT(fs > 1)}" data-3d>
+    ${floor}${arcs}${body}${pulse}${nameLayer}${me ? nodeLabel(me.X, me.Y, 'You', S, fs, false) : ''}${tip}
   </svg>`;
 }
-
+// Department card on hover: name, people and teams, and which departments it shares projects with.
+const deptTip = (x, y, id, S, fs, n) => {
+  const d = DEPTS[id]; const teams = Object.values(TEAMS).filter((t) => t.dept === id).length;
+  const with_ = Object.entries(SHARED).filter(([k]) => k.split('|').includes(id)).map(([k, c]) => [k.split('|').find((z) => z !== id), c]).sort((a, b) => b[1] - a[1]);
+  const l3 = with_.length ? 'Shares projects with ' + with_.slice(0, 2).map(([z]) => DEPTS[z].name).join(', ') + (with_.length > 2 ? ` +${with_.length - 2}` : '') : 'No shared projects';
+  const fz = (n) => n * fs; const w = Math.max(220, Math.min(320, l3.length * 6.2 + 24)) * fs, h = 76 * fs;
+  const lx = Math.min(Math.max(x - w / 2, 4), S - w - 4); const ly = y < S / 2 ? y + 40 * fs : y - h - 40 * fs;
+  return `<g aria-hidden="true" class="k-hovercard" pointer-events="none"><rect x="${lx}" y="${ly + 4}" width="${w}" height="${h}" rx="12" fill="rgba(17,17,17,0.08)"/><rect x="${lx}" y="${ly}" width="${w}" height="${h}" rx="12" fill="${T.surface}" stroke="${T.hair}"/><rect x="${lx + 12}" y="${ly + fz(12)}" width="${fz(10)}" height="${fz(10)}" rx="${fz(3)}" fill="${d.hue}"/><text x="${lx + 12 + fz(16)}" y="${ly + fz(22)}" font-family="DM Sans, sans-serif" font-size="${fz(13)}" font-weight="500" fill="${T.ink}">${esc(d.name)}</text><text x="${lx + 12}" y="${ly + fz(42)}" font-family="Plus Jakarta Sans, DM Sans, sans-serif" font-size="${fz(12)}" fill="${T.muted}">${n} people · ${teams} teams</text><text x="${lx + 12}" y="${ly + fz(61)}" font-family="Plus Jakarta Sans, DM Sans, sans-serif" font-size="${fz(11)}" fill="${T.dim}">${esc(l3)}</text></g>`;
+};
 export function panelBar({ back = true, title = '' } = {}) {
   return `<div style="${st({ display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'sticky', top: 0, zIndex: 5, background: T.canvas, padding: `${SP.s12} 0` })}">${back ? iconBtn(icon.back(20), 'Back', { action: 'back', plain: true }) : '<span></span>'}${title ? `<span style="${H.cap}">${esc(title)}</span>` : ''}${iconBtn(icon.close(20), 'Close panel', { action: 'home', plain: true })}</div>`;
 }
@@ -1089,3 +1140,10 @@ export const OQ = { answering: -1 };
 export const companyRulesSheet = () => sheet({ title: 'Aster\'s company-wide rules', sub: 'Every LLM at Aster follows these first.', mark: icon.lock(20),
   body: `<ul style="${st({ listStyle: 'none', margin: 0, padding: 0 })}">${Object.values(CO_RULES).map((r, i, a) => `<li style="${st({ padding: `${SP.s12} 0`, borderBottom: i < a.length - 1 ? '1px solid ' + T.hair : 'none', display: 'flex', flexDirection: 'column', gap: G.text })}"><span style="${H.b2}">${esc(r.id)} · ${esc(r.time_window && r.time_window.label ? r.time_window.label : r.scope)}</span><span style="${H.b2m}">${esc(r.blocked_action)} needs ${esc(PEOPLE[r.required_approver_id] ? PEOPLE[r.required_approver_id].name : 'an approver')}'s approval.${r.exception ? ' Exception: ' + esc(r.exception) + '.' : ''}</span></li>`).join('')}</ul>`,
   foot: btn('Done', { action: 'sheet-close' }) });
+
+// ---------- canonical names (design system v3) ----------
+// Components: singular PascalCase nouns named for what they are. The older camelCase helpers stay as aliases.
+export { label as labelPill, accessPill, popMenu, note as noteBlock, sectionHead };
+export const Button = btn, IconButton = iconBtn, Pill = pill, Chip = chip, Label = label, AccessPill = accessPill, StatusPill = statusPill, StatusDot = onlineDot, Avatar = avatar, Swatch = swatch, Switch = switchControl, TextField = field, Skeleton = skeleton, IconTile = iconTile;
+export const SegmentedControl = segmented, ToggleButton = toggleButton, ZoomControl = zoomControl, SearchField = searchField, QuestionPill = questionPill, QuestionList = questionList, PersonRow = personRow, TeamRow = teamRow, ReferenceRow = refRow, PersonTile = personTile, TeamTile = teamTile, Pagination = pagerArrows, PaginationDots = pagerDots, ChoicePills = choicePills, SwitchRow = switchRow, MoreButton = moreButton, SaveBar = saveBarHTML, Menu = popMenu;
+export const Card = card, SummaryCard = aiSummary, ContactCard = contactCard, TimeAndLocationCard = timeLocation, ReferencesCard = referencesCard, PeopleCard = pocCard, Timeline = timeline, TeamsInvolvedCard = teamsInvolved, Sheet = sheet, OrgTree = orgTree, Map3D = map3d, TopBar = topBar;

@@ -1,6 +1,7 @@
 // Kith v2 prototype: hash router, question classifier, interactions.
 import * as C from './components.js';
 import * as CO from './company.js';
+import * as DS from './design-system.js';
 const answer = (qo, state) => (qo.noun === 'company' ? CO.companyAnswer(qo) : C.answerFor(qo, state));
 import { PEOPLE, PROJECTS, TEAMS, DEPTS, QUESTIONS, HOME, PERSON_ABOUT, CHANGELOG, LLM_THREADS, LLM_OWNER, LLM_APPEARANCE, ME, LLM_ANSWERS, LLM_GROUPS, LLM_DOCS, TODAY, workingOn, localTime, overlapText, AROUND } from './data.js';
 
@@ -29,7 +30,7 @@ export function classify(raw) {
   if (people.length) { const id = people[0]; const match = QUESTIONS.find((x) => x.subj === id && x.w === ww); return { noun: 'person', w: ww, subj: id, q: raw, a: match ? match.a : PERSON_ABOUT[id], sources: match ? match.sources : 5 }; }
   if (CO.taskFor(q) || COMPANY_WORDS.some((k) => q.includes(k))) return { noun: 'company', w: ww, subj: 'aster', q: raw };
   if (q.split(' ').length <= 2 && !W_WORDS.some((x) => q.startsWith(x))) return { noun: 'guard', kind: 'ambiguous', q: raw, reason: `"${raw}" could mean several things at Aster. Try a full question, like "Who owns ${raw}?"`, person: 'p027' };
-  return { noun: 'guard', kind: 'unknown', q: raw, reason: 'I couldn\'t find this in Aster\'s connected tools. Here\'s who is most likely to know.', person: 'p027' };
+  return { noun: 'guard', kind: 'unknown', q: raw, reason: 'I couldn\'t find this in Aster\'s connected tools.', person: 'p027' };
 }
 // Search box: on focus, the three most recent searches. From three characters on, matching questions and people.
 const RECENT = [...HOME.topQuestions];
@@ -61,11 +62,12 @@ export function go(hash) { if (location.hash !== '#' + hash) { S.history.push(lo
 function render() {
   const { parts, params } = parse();
   const [r, a] = parts;
-  { const key = parts.join('/') + '?' + (params.get('q') || ''); if (key !== S.routeKey) { S.routeKey = key; S.view = defaultView(); } }
+  { const key = parts.join('/') + '?' + (params.get('q') || ''); if (key !== S.routeKey) { S.routeKey = key; S.view = S.keepView || defaultView(); S.keepView = ''; } }
   let html = '';
   // Each person's LLM keeps its own conversation: switching people starts a fresh thread.
   if (r === 'llm' && S.llm.who !== (a || LLM_OWNER)) S.llm = { variant: S.llm.variant, info: false, thread: null, typing: false, who: a || LLM_OWNER };
-  if (r === 'settings') html = C.settingsPage(a || 'personal', { ...S.settings, menuOpen: S.menu, searchOpen: S.search });
+  if (r === 'design-system') html = DS.designSystemPage(a || 'overview', { menuOpen: S.menu, searchOpen: S.search });
+  else if (r === 'settings') html = C.settingsPage(a || 'personal', { ...S.settings, menuOpen: S.menu, searchOpen: S.search });
   else if (r === 'llm') html = C.llmPage(a || LLM_OWNER, { menuOpen: S.menu, searchOpen: S.search, heroBg: (a || LLM_OWNER) === LLM_OWNER && S.heroBg !== undefined ? (S.heroBg || C.TEAMS_HUE(LLM_OWNER)) : '', variant: 'a', owner: params.get('owner') === '1', info: S.llm.info, thread: S.llm.thread, typing: S.llm.typing, empty: params.get('empty') === '1' && !S.llm.thread, error: params.get('error') === '1' ? 'TomásLLM couldn\'t reach Confluence. The answer may be missing the release plan.' : '' });
   else {
     let panel = '', hl = [];
@@ -76,7 +78,7 @@ function render() {
     else if (r === 'team' && TEAMS[a]) { hl = Object.keys(PEOPLE).filter((k) => PEOPLE[k].team === a); panel = C.panelBar() + C.teamPanel(a) + C.disclaimer; }
     else if (r === 'project' && PROJECTS[a]) { const qo = { noun: 'project', w: 'what', subj: a, q: '', a: PROJECTS[a].about + ' ' + PROJECTS[a].why, sources: 8 }; hl = highlightFor(qo); panel = C.panelBar() + C.projectAnswer(qo, { tl: S.tl, range: S.range, cl: S.cl }) + C.disclaimer; }
     else panel = `<div style="padding-top:${C.SP.s8}">${C.homePanel()}</div>` + C.disclaimer;
-    html = C.appShell({ top: C.topBar({ q: S.q, suggestOpen: S.suggest, suggestions: suggestionsFor(S.q), page: r || 'home', menuOpen: S.menu, searchOpen: S.search }), page: r === 'llm' ? 'llm' : 'home', map: C.mapPane({ dim: S.dim, view: S.view, subject: subjectNow(), play: S.play, highlight: hl, hover: S.hover, wide: !r || r === 'home', zoom: S.zoom }), panel });
+    html = C.appShell({ top: C.topBar({ q: S.q, suggestOpen: S.suggest, suggestions: suggestionsFor(S.q), page: r || 'home', menuOpen: S.menu, searchOpen: S.search }), page: r === 'llm' ? 'llm' : 'home', map: C.mapPane({ dim: S.dim, view: S.view, subject: subjectNow(), play: S.play, highlight: hl, hover: S.hover, wide: !r || r === 'home', zoom: S.zoom, size: S.mapSize || 'normal', legendOpen: !!S.legend }), panel });
   }
   const keep = !S.anim && S.lastHash === location.hash ? document.getElementById('k-panel')?.scrollTop : null;
   const ob = S.lastHash === location.hash && document.querySelector('.k-llm-body'); const llmPrev = ob ? { top: ob.scrollTop, n: ob.querySelectorAll('.k-user-msg').length } : null; S.lastHash = location.hash;
@@ -112,8 +114,33 @@ function animateSeg() {
 
 // ---------- map: hover, drag, 3D spin ----------
 // Drag pans when zoomed in (2D and 3D). In 3D at 1x, drag turns the map. Play/pause starts and stops the slow spin.
-let raf = 0, r0 = 0.6;
-const draw3d = () => { const inner = document.querySelector('[data-zoom-inner]'); if (!inner) return; inner.innerHTML = C.mapVisual({ dim: '3d', highlight: hlNow(), hover: S.hover, wide: isHome(), rot: r0 }); applyZoom(); };
+let raf = 0, r0 = 0.6, vel = 0, clock = 0, target = null, lastT = 0;
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Redraws replace the SVG, so a focused department is focused again afterwards (keyboard users keep their place).
+let redrawing = false;
+const draw3d = () => { const inner = document.querySelector('[data-zoom-inner]'); if (!inner || !mapIsCurrent()) return; const a = document.activeElement; const fid = a && inner.contains(a) ? a.getAttribute('data-hover') : ''; redrawing = true; inner.innerHTML = C.mapVisual({ dim: '3d', highlight: hlNow(), hover: S.hover, wide: isHome(), rot: r0, t: clock }); if (fid) inner.querySelector(`[data-hover="${fid}"]`)?.focus({ preventScroll: true }); redrawing = false; applyZoom(); };
+function turnBy(d) { target = (target === null ? r0 : target) + d; vel = 0; if (still()) { r0 = target; target = null; draw3d(); } else startLoop(); }
+function resetView() { S.zoom = 1; S.pan = { x: 0, y: 0 }; applyZoom(); let goal = 0.6; while (goal - r0 > Math.PI) goal -= Math.PI * 2; while (r0 - goal > Math.PI) goal += Math.PI * 2; target = goal; vel = 0; if (still()) { r0 = goal; target = null; draw3d(); } else startLoop(); }
+// Turn a department to the front (its angle on the globe, facing the viewer).
+function focusDept(id) { const ds = Object.values(DEPTS); const i = ds.findIndex((d) => d.id === id); if (i < 0) return; let goal = Math.PI / 2 - (i / ds.length) * Math.PI * 2; while (goal - r0 > Math.PI) goal -= Math.PI * 2; while (r0 - goal > Math.PI) goal += Math.PI * 2; target = goal; vel = 0; if (still()) { r0 = goal; target = null; draw3d(); } else startLoop(); }
+// One loop drives the 3D map: the slow spin (Play), momentum after a drag, turning to a department, and the halos and arcs.
+function startLoop() {
+  cancelAnimationFrame(raf); lastT = performance.now();
+  const tick = (now) => {
+    const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now; const host = document.querySelector('[data-map]');
+    if (!host || !(S.dim === '3d' && isHome())) return;
+    const dragging = host.classList.contains('k-panning');
+    if (!dragging) {
+      if (target !== null) { r0 += (target - r0) * 0.12; if (Math.abs(target - r0) < 0.002) { r0 = target; target = null; } }
+      else if (Math.abs(vel) > 0.0004) { r0 += vel; vel *= 0.94; }
+      else if (S.play && !S.hover) r0 += 0.003;
+    }
+    if (S.play) clock += dt;
+    draw3d();
+    if (S.play || target !== null || Math.abs(vel) > 0.0004 || dragging) raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+}
 function bindMap() {
   cancelAnimationFrame(raf);
   const host = document.querySelector('[data-map]'); if (!host) return;
@@ -126,19 +153,26 @@ function bindMap() {
   };
   host.onpointermove = (e) => {
     if (!down) return;
-    if (!down.moved && Math.abs(e.clientX - down.x) + Math.abs(e.clientY - down.y) > 3) { down.moved = true; host.classList.add('k-panning'); try { host.setPointerCapture(down.id); } catch (_) {} if (S.hover) S.hover = ''; }
+    if (!down.moved && Math.abs(e.clientX - down.x) + Math.abs(e.clientY - down.y) > 3) { down.moved = true; host.classList.add('k-panning'); try { host.setPointerCapture(down.id); } catch (_) {} if (S.hover) S.hover = ''; target = null; if (three && !still()) startLoop(); }
     if (!down.moved) return;
     if (S.zoom > 1) { S.pan = { x: down.px + (e.clientX - down.x) / down.w / S.zoom, y: down.py + (e.clientY - down.y) / down.h / S.zoom }; applyZoom(); }
-    else if (three) { r0 += (e.clientX - down.x) * 0.01; down.x = e.clientX; draw3d(); }
+    else if (three) { const d = (e.clientX - down.x) * 0.01; r0 += d; vel = d; down.x = e.clientX; draw3d(); }
   };
-  host.onpointercancel = host.onpointerup = () => { if (down?.moved) host.dataset.dragged = '1'; down = null; host.classList.remove('k-panning'); setTimeout(() => delete host.dataset.dragged, 0); };
-  // Hover card shows only while the pointer is on a dot.
-  host.onmouseover = (e) => { if (down?.moved) return; const id = e.target.closest?.('[data-hover]')?.dataset.hover || ''; if (id !== S.hover) { S.hover = id; three ? draw3d() : redrawMap(); } };
+  // Letting go keeps the globe turning a little, then it slows to a stop.
+  host.onpointercancel = host.onpointerup = () => { if (down?.moved) host.dataset.dragged = '1'; const was = down?.moved; down = null; host.classList.remove('k-panning'); setTimeout(() => delete host.dataset.dragged, 0); if (three && was && !still()) startLoop(); };
+  // Hover card shows only while the pointer is on a dot or a department.
+  host.onmouseover = (e) => { if (down?.moved) return; if (document.activeElement?.matches?.('[data-map] [data-hover^="d:"]')) return; const id = e.target.closest?.('[data-hover]')?.dataset.hover || ''; if (id !== S.hover) { S.hover = id; three ? draw3d() : redrawMap(); } };
   host.onmouseleave = () => { if (S.hover) { S.hover = ''; three ? draw3d() : redrawMap(); } };
-  if (three) {
-    draw3d();
-    if (S.play && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const tick = () => { if (!down && !S.hover) { r0 += 0.003; draw3d(); } raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); }
-  }
+  // Keyboard: arrows turn the 3D map, Home resets it, + and - zoom. Focusing a department shows its card and holds the spin.
+  host.onkeydown = (e) => {
+    if (three && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); turnBy(e.key === 'ArrowLeft' ? -0.45 : 0.45); }
+    else if (three && e.key === 'Home') { e.preventDefault(); resetView(); }
+    else if (e.key === '+' || e.key === '=') { e.preventDefault(); S.zoom = Math.min(3, +(S.zoom + 0.5).toFixed(2)); applyZoom(); }
+    else if (e.key === '-') { e.preventDefault(); S.zoom = Math.max(1, +(S.zoom - 0.5).toFixed(2)); applyZoom(); }
+  };
+  host.addEventListener('focusin', (e) => { const id = e.target.closest?.('[data-hover^="d:"]')?.dataset.hover; if (id && id !== S.hover) { S.hover = id; if (three && !redrawing) draw3d(); } });
+  host.addEventListener('focusout', () => { if (redrawing) return; setTimeout(() => { if (!host.contains(document.activeElement) && S.hover.startsWith('d:')) { S.hover = ''; three ? draw3d() : redrawMap(); } }, 0); });
+  if (three) { draw3d(); if (!still()) startLoop(); }
 }
 
 // ---------- settings: access page ----------
@@ -297,7 +331,9 @@ function bind() {
   document.querySelectorAll('input[name="theme"]').forEach((r) => r.addEventListener('change', () => { const v = r.closest('label').textContent.trim().toLowerCase(); applyTheme(v === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : v); toast((v === 'system' ? 'Following your system' : v[0].toUpperCase() + v.slice(1)) + ' theme'); }));
   document.querySelectorAll('main input, main textarea').forEach((el) => { if (location.hash.includes('settings') && !el.matches('[id^="k-who-"], #k-grp-name, #k-new-label, #k-rule, #k-oq, [data-use], [data-row-id], [data-sel-all]')) el.addEventListener('input', markDirty); });
 }
-function redrawMap() { const m = document.querySelector('[data-zoom-inner]'); if (!m) return; m.innerHTML = C.mapVisual({ dim: S.dim, view: S.view, subject: subjectNow(), highlight: hlNow(), hover: S.hover, wide: isHome() }); applyZoom(); }
+// The map on screen still belongs to the old page for a moment after the address changes; don't redraw it until the page has rendered.
+const mapIsCurrent = () => { const p = document.querySelector('.k-map'); return !p || p.classList.contains('k-map-home') === isHome(); };
+function redrawMap() { const m = document.querySelector('[data-zoom-inner]'); if (!m || !mapIsCurrent()) return; m.innerHTML = C.mapVisual({ dim: S.dim, view: S.view, subject: subjectNow(), highlight: hlNow(), hover: S.hover, wide: isHome() }); applyZoom(); }
 // Zoom inside the map box: change the SVG viewBox, so the map never grows behind the panel. Drag to pan when zoomed in.
 function applyZoom() {
   if (S.zoom <= 1) S.pan = { x: 0, y: 0 };
@@ -348,7 +384,8 @@ function submitAsk(v) {
   { const k = RECENT.indexOf(v); if (k > -1) RECENT.splice(k, 1); RECENT.unshift(v); }
   S.suggest = false; S.q = v; S.tl = undefined; S.range = undefined; S.cl = undefined; S.focusPanel = true;
   transitionTo('/ask?q=' + encodeURIComponent(v) + '&loading=1');
-  setTimeout(() => go('/ask?q=' + encodeURIComponent(v)), 840);
+  // The loading screen and the answer are one step: the answer replaces the loading entry, so Back goes straight home.
+  setTimeout(() => { const h = '/ask?q=' + encodeURIComponent(v); if (location.hash.includes('loading=1')) { history.replaceState(null, '', '#' + h); render(); } else go(h); }, 840);
 }
 // An LLM's answer: its own answers first, then the questions anyone can ask about a person (working on, reach, ask instead).
 function llmAnswer(who, v) {
@@ -396,6 +433,7 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('[data-map]')?.dataset.dragged) { e.preventDefault(); return; }
   if (S.settings && S.settings.grpMenu !== undefined && !e.target.closest('[role="menu"], [data-action^="grp-menu"]')) { S.settings.grpMenu = undefined; if (!e.target.closest('[data-action]')) { render(); return; } }
   const el = e.target.closest('[data-action]');
+  if (S.legend && !e.target.closest('.k-legend-wrap')) { S.legend = false; if (!el) { render(); return; } }
   if (!el && (S.settings.menu || S.settings.bulkLabel) && !e.target.closest('.k-pop')) { S.settings.menu = ''; S.settings.bulkLabel = false; render(); }
   if (!el) { const ref = e.target.closest('a[href="#"]'); if (ref && !ref.closest('.k-dev')) { e.preventDefault(); openRef(ref); return; } }
   if (!el) { if (S.suggest && !e.target.closest('[data-form="ask"]')) { S.suggest = false; render(); } return; }
@@ -406,7 +444,12 @@ document.addEventListener('click', (e) => {
     case 'home': S.q = ''; S.suggest = false; S.navAnim = 'close'; go('/home'); break;
     case 'back': S.navAnim = 'back'; history.length > 1 ? history.back() : go('/home'); break;
     case 'ask': submitAsk(arg); break;
-    case 'person': S.focusPanel = true; transitionTo('/person/' + arg); break;
+    case 'mapsize': S.mapSize = arg; S.hover = ''; render(); setTimeout(() => document.querySelector(arg === 'min' ? '[data-action="mapsize:normal"]' : arg === 'max' ? '[data-action="mapsize:normal"]' : '[data-action="mapsize:max"]')?.focus(), 0); break;
+    case 'legend': S.legend = !S.legend; render(); document.querySelector('[data-action="legend"]')?.focus(); break;
+    case 'map-reset': resetView(); break;
+    case 'focus-dept': if (document.querySelector('[data-map]')?.dataset.dragged) break; focusDept(arg); break;
+    case 'person': S.focusPanel = true; if (el.closest('.k-map')) S.keepView = S.view; transitionTo('/person/' + arg); break;
+    case 'channel': { const t = TEAMS[arg]; if (t) compose('slack', t.channel, t.channel); break; }
     case 'team': S.focusPanel = true; transitionTo('/team/' + arg); break;
     case 'project': S.tl = undefined; S.cl = undefined; S.range = undefined; transitionTo('/project/' + arg); break;
     case 'dim': if (arg !== S.dim) { S.segAnim = { action: 'dim', from: S.dim }; S.mapSwap = true; } S.dim = arg; S.hover = ''; S.zoom = 1; render(); break;
@@ -501,3 +544,10 @@ window.addEventListener('hashchange', () => {
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.menu) { S.menu = false; render(); } });
 render();
 addEventListener('hashchange', () => { if (document.querySelector('#k-sheet-root .k-sheet')) closeSheet(); });
+
+// Esc restores a maximized map. Enter or Space activates SVG buttons (departments, org chart rows) like real buttons.
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && S.legend) { S.legend = false; render(); document.querySelector('[data-action="legend"]')?.focus(); return; }
+  if (e.key === 'Escape' && S.mapSize === 'max' && !document.querySelector('#k-sheet-root .k-sheet:not(.k-out)')) { S.mapSize = 'normal'; render(); document.querySelector('[data-action="mapsize:max"]')?.focus(); return; }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target instanceof Element && e.target.matches('[role="button"][data-action]:not(button):not(a)')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
+});

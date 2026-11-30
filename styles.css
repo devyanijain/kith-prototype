@@ -68,7 +68,10 @@ html[data-theme="dark"] .k-tool:hover { border-color: #F1EEE9 !important; }
 [data-map].k-panning { cursor: grabbing; }
 /* Map node hover: darker border. */
 /* Map hover: the dot keeps its own colour, a shade deeper, with a slightly heavier edge. */
-.k-node:hover circle, .k-dot:hover { filter: brightness(.9) saturate(1.15); stroke-width: 3 !important; }
+.k-node:not(.k-org-row):hover circle, .k-dot:hover { filter: brightness(.9) saturate(1.15); stroke-width: 3 !important; }
+/* Org chart rows: no hover effect; the selected row is the only highlighted state. */
+.k-org-row:focus { outline: none; }
+.k-org-row:focus-visible rect[fill="transparent"] { stroke: #2F5DA8; stroke-width: 2; stroke-dasharray: 4 3; }
 
 /* Panel transitions between questions: old content fades out to the left, new content slides in from the right. */
 .k-leave { animation: k-leave .14s ease-in forwards; }
@@ -157,3 +160,13 @@ html[data-vt="push"] .k-map, html[data-vt="push"] #k-panel, html[data-vt="pop"] 
 /* Question pill: secondary text until hovered, then ink. */
 .k-pill.k-q:hover { color: #111111 !important; border-color: #C9C1B2 !important; }
 html[data-theme="dark"] .k-pill.k-q:hover { color: #F1EEE9 !important; }
+
+/* Home <-> answer: the map changes size (75% to 25%), so it crossfades with the page instead of being stretched between the two sizes. */
+html[data-vt="morph"] .k-map { view-transition-name: none; }
+
+/* Map size: maximized hides the panel; the map takes the full width. */
+.k-map-max ~ #k-panel { display: none !important; }
+/* Keyboard focus on the map and its departments. */
+[data-map]:focus-visible { outline: 2px dashed #2F5DA8; outline-offset: -4px; }
+.k-dept:focus { outline: none; }
+.k-dept:focus-visible > circle:nth-of-type(2) { stroke: #111111; stroke-width: 3; }
