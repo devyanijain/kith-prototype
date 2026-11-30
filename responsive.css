@@ -1,0 +1,74 @@
+/* Kith responsive layer.
+   Desktop ≥ 1024px: as designed (home map 75% / panel 25%; answers map 25% / panel 75%).
+   Tablet 640–1023px: map stacks above the panel on home, hides on answers; side rails hide; bento stays 2 columns.
+   Mobile < 640px: menu icon opens a drawer; home shows the map first, then the welcome; every grid is 1 column. */
+
+/* Spacing tokens per breakpoint (components read these through G in components.js). */
+:root { --k-s0: 0px; --k-s2: 2px; --k-s4: 4px; --k-s8: 8px; --k-s12: 12px; --k-s16: 16px; --k-s20: 20px; --k-s24: 24px; --k-s32: 32px; --k-s48: 48px; --k-s64: 64px; --k-gap-cards: 16px; --k-gap-section: 32px; --k-pad-card: 16px; --k-pad-page: 20px; --k-pad-bar: 24px; --k-pad-map: 16px; }
+@media (max-width: 1023px) { :root { --k-gap-cards: 16px; --k-gap-section: 24px; --k-pad-card: 16px; --k-pad-page: 24px; --k-pad-bar: 24px; --k-pad-map: 16px; } }
+@media (max-width: 639px) { :root { --k-gap-cards: 12px; --k-gap-section: 24px; --k-pad-card: 12px; --k-pad-page: 16px; --k-pad-bar: 12px; --k-pad-map: 12px; } }
+
+@media (max-width: 1023px) {
+  /* Nav bar organism: search collapses to a circle, menu on the right; desktop search, settings and avatar move into the menu. */
+  .k-search-d, .k-top-settings, .k-top-avatar { display: none !important; }
+  .k-mnav { display: flex !important; }
+  .k-logo-hide { display: none !important; }
+  .k-footer { display: flex !important; }
+  /* Chat: tighter side padding on the header, thread and composer. */
+  .k-llm-head { padding: var(--k-s12) var(--k-s16) !important; }
+  .k-llm-body { padding: var(--k-s16) !important; }
+  .k-llm-compose { padding: var(--k-s12) var(--k-s16) !important; }
+  .k-llm-head { flex-wrap: wrap; }
+  .k-llm-sub { display: none !important; }
+  .k-body { flex-direction: column !important; }
+  .k-map { width: 100% !important; min-width: 0 !important; border-right: none !important; border-bottom: 1px solid #E0DACE; }
+  .k-map-home > div:nth-child(2) { min-height: 0 !important; flex: none !important; }
+  .k-map-home [data-map] { position: relative !important; }
+  .k-map-home svg { max-width: min(100%, 560px) !important; }
+  .k-map-answer { display: none !important; }
+  .k-panel { overflow: visible !important; }
+  .k-llm-rail, .k-llm-info { display: none !important; }
+  .k-split { flex-direction: column !important; }
+  .k-snav { width: 100% !important; flex-direction: row !important; overflow-x: auto; border-right: none !important; border-bottom: 1px solid #E0DACE; padding: var(--k-s12) var(--k-s16) !important; gap: var(--k-s4) !important; align-items: center; }
+  .k-snav > p { display: none !important; }
+  .k-snav > button, .k-snav > div { flex: none; white-space: nowrap; margin-bottom: 0 !important; }
+  .k-hcontact { flex: 1 1 100% !important; }
+  .k-company-c { grid-template-columns: minmax(0, 1fr) !important; }
+  .k-appear { grid-template-columns: minmax(0, 1fr) !important; }
+  .k-appear aside { position: static !important; order: -1; }
+}
+
+@media (max-width: 639px) {
+  .k-top { gap: var(--k-s8) !important; }
+
+  .k-bento, .k-panel [style*="grid-template-columns: repeat(2"], .k-panel [style*="grid-template-columns: 1fr 1fr"], main [style*="grid-template-columns: 1fr 1fr"], main [style*="grid-template-columns: minmax(0, 1fr) 320px"] { grid-template-columns: minmax(0, 1fr) !important; }
+  .k-bento > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
+  .k-panel [style*="grid-template-columns: repeat(3"], .k-panel [style*="grid-template-columns: repeat(4"], .k-panel [style*="grid-template-columns: repeat(6"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .k-panel section[aria-label="Mission and values"] > div, .k-panel section[aria-label="Announcements"] > div { grid-template-columns: minmax(0, 1fr) !important; }
+  .k-panel h2 { font-size: 24px !important; line-height: 30px !important; }
+  main [style*="grid-template-columns: 1fr 1fr 1fr"] { grid-template-columns: minmax(0, 1fr) !important; }
+  .k-split main, .k-split > div { padding-left: var(--k-s16) !important; padding-right: var(--k-s16) !important; }
+}
+@media (max-width: 639px) {
+  .k-panel [aria-label="Answer"] > p:nth-child(2) { font-size: 18px !important; line-height: 26px !important; }
+  .k-panel [aria-label="Answer"] > p:first-child { font-size: 15px !important; line-height: 22px !important; }
+  /* Company: list items stack vertically and everything fits. */
+  .k-panel .k-tools, .k-tools { grid-template-columns: minmax(0, 1fr) !important; gap: var(--k-s8) !important; }
+  .k-tool { grid-template-columns: auto minmax(0, 1fr) auto !important; grid-template-rows: auto !important; min-height: 0 !important; align-items: center !important; padding: var(--k-s12) !important; }
+  .k-tool-ic { grid-column: 1 !important; grid-row: 1 !important; }
+  .k-tool-tx { grid-column: 2 !important; grid-row: 1 !important; align-self: center !important; }
+  .k-tool-ar { grid-column: 3 !important; grid-row: 1 !important; align-self: center !important; }
+  .k-hub-rows { flex-direction: column !important; gap: 0 !important; }
+  .k-hub-rows > a { flex: none !important; }
+  .k-fit { white-space: normal !important; overflow: visible !important; }
+  /* Mobile chat: narrower side padding and a compact hero. */
+  .k-llm-head { padding: var(--k-s8) var(--k-s12) !important; }
+  .k-llm-body { padding: var(--k-s12) !important; }
+  .k-llm-compose { padding: var(--k-s8) var(--k-s12) var(--k-s12) !important; }
+  .k-llm-hero { padding: var(--k-s16) !important; gap: var(--k-s12) !important; border-radius: 20px !important; }
+  .k-llm-hero > span:first-child { width: 56px !important; height: 56px !important; font-size: 20px !important; }
+  .k-llm-hero p[style*="font-size: 40px"] { font-size: 28px !important; line-height: 34px !important; }
+  .k-field-composer { height: 48px !important; padding-left: var(--k-s16) !important; }
+  .k-appear { grid-template-columns: minmax(0, 1fr) !important; }
+  .k-appear aside { position: static !important; order: -1; }
+}

@@ -1,0 +1,2398 @@
+{
+ "light": {
+  "colors": {
+   "canvas": "#F4F1EA",
+   "surface": "#FFFFFF",
+   "sunken": "#ECE7DD",
+   "ink": "#111111",
+   "onInk": "#FFFFFF",
+   "onInkMuted": "#E0DACE",
+   "muted": "#4F525D",
+   "dim": "#5C606A",
+   "hair": "#E0DACE",
+   "hair2": "#C9C1B2",
+   "mint": "#31D891",
+   "mintMuted": "#24875F",
+   "mintDark": "#31715F",
+   "online": "#24875F",
+   "offline": "#A3A6AD",
+   "deep": "#1B3139",
+   "onDeep": "#F4F1EA",
+   "critical": "#C21726",
+   "criticalBg": "#FBEBEB",
+   "warning": "#C77700",
+   "warningText": "#8A5300",
+   "focus": "#2F5DA8",
+   "inkPressed": "#2A2A2A",
+   "knobOn": "#111111",
+   "btnSecBg": "#DCF5E8",
+   "btnSecFg": "#17573C",
+   "btnSecBorder": "#A8E3C6",
+   "btnSecHover": "#C6EEDA",
+   "btnTerBg": "#F4F2EE",
+   "btnTerHover": "#EAE6DE",
+   "rowHover": "#F6F3EC",
+   "selectedRow": "#F7F5EF",
+   "dropBg": "#EAF8F1",
+   "onData": "#111111",
+   "stNotFill": "#E3E0DA",
+   "stNotDot": "#8A8D96",
+   "stNotFg": "#45474D",
+   "stProgFill": "#F6F1B8",
+   "stProgDot": "#B5A800",
+   "stProgFg": "#5E5600",
+   "stCancFill": "#F6D9DB",
+   "stCancDot": "#C21726",
+   "stCancFg": "#8E1019",
+   "stDoneFill": "#D3F2E3",
+   "stDoneDot": "#24875F",
+   "stDoneFg": "#17573C"
+  },
+  "data": [
+   "#E9E14B",
+   "#F2914E",
+   "#F0A9C6",
+   "#9DB8E6",
+   "#A4B86A",
+   "#5DB8AC",
+   "#D8B98E",
+   "#A3AEBD"
+  ],
+  "tints": [],
+  "oklch": {
+   "canvas": [
+    0.959,
+    0.01,
+    87.5
+   ],
+   "surface": [
+    1.0,
+    0.0,
+    89.9
+   ],
+   "sunken": [
+    0.929,
+    0.014,
+    84.6
+   ],
+   "ink": [
+    0.178,
+    0.0,
+    89.9
+   ],
+   "onInk": [
+    1.0,
+    0.0,
+    89.9
+   ],
+   "onInkMuted": [
+    0.89,
+    0.017,
+    84.6
+   ],
+   "muted": [
+    0.44,
+    0.018,
+    273.5
+   ],
+   "dim": [
+    0.489,
+    0.017,
+    268.3
+   ],
+   "hair": [
+    0.89,
+    0.017,
+    84.6
+   ],
+   "hair2": [
+    0.813,
+    0.022,
+    83.3
+   ],
+   "mint": [
+    0.783,
+    0.167,
+    159.3
+   ],
+   "mintMuted": [
+    0.557,
+    0.11,
+    161.7
+   ],
+   "mintDark": [
+    0.501,
+    0.072,
+    172.3
+   ],
+   "online": [
+    0.557,
+    0.11,
+    161.7
+   ],
+   "offline": [
+    0.725,
+    0.011,
+    267.3
+   ],
+   "deep": [
+    0.298,
+    0.031,
+    223.2
+   ],
+   "onDeep": [
+    0.959,
+    0.01,
+    87.5
+   ],
+   "critical": [
+    0.521,
+    0.2,
+    24.8
+   ],
+   "criticalBg": [
+    0.953,
+    0.017,
+    17.5
+   ],
+   "warning": [
+    0.642,
+    0.144,
+    65.0
+   ],
+   "warningText": [
+    0.494,
+    0.109,
+    66.9
+   ],
+   "focus": [
+    0.486,
+    0.131,
+    259.7
+   ],
+   "inkPressed": [
+    0.285,
+    0.0,
+    89.9
+   ],
+   "knobOn": [
+    0.178,
+    0.0,
+    89.9
+   ],
+   "btnSecBg": [
+    0.948,
+    0.031,
+    163.2
+   ],
+   "btnSecFg": [
+    0.409,
+    0.079,
+    161.2
+   ],
+   "btnSecBorder": [
+    0.868,
+    0.072,
+    163.1
+   ],
+   "btnSecHover": [
+    0.915,
+    0.05,
+    163.6
+   ],
+   "btnTerBg": [
+    0.962,
+    0.006,
+    84.6
+   ],
+   "btnTerHover": [
+    0.926,
+    0.012,
+    84.6
+   ],
+   "rowHover": [
+    0.965,
+    0.01,
+    87.5
+   ],
+   "selectedRow": [
+    0.97,
+    0.008,
+    91.5
+   ],
+   "dropBg": [
+    0.967,
+    0.017,
+    164.7
+   ],
+   "onData": [
+    0.178,
+    0.0,
+    89.9
+   ],
+   "stNotFill": [
+    0.907,
+    0.009,
+    84.6
+   ],
+   "stNotDot": [
+    0.644,
+    0.014,
+    271.2
+   ],
+   "stNotFg": [
+    0.398,
+    0.01,
+    271.1
+   ],
+   "stProgFill": [
+    0.948,
+    0.073,
+    103.5
+   ],
+   "stProgDot": [
+    0.72,
+    0.152,
+    104.0
+   ],
+   "stProgFg": [
+    0.447,
+    0.094,
+    103.3
+   ],
+   "stCancFill": [
+    0.91,
+    0.032,
+    13.0
+   ],
+   "stCancDot": [
+    0.521,
+    0.2,
+    24.8
+   ],
+   "stCancFg": [
+    0.415,
+    0.158,
+    25.1
+   ],
+   "stDoneFill": [
+    0.935,
+    0.038,
+    164.9
+   ],
+   "stDoneDot": [
+    0.557,
+    0.11,
+    161.7
+   ],
+   "stDoneFg": [
+    0.409,
+    0.079,
+    161.2
+   ]
+  },
+  "contrast": [
+   [
+    "ink on canvas",
+    "#111111",
+    "#F4F1EA",
+    16.74,
+    4.5,
+    true,
+    "body text"
+   ],
+   [
+    "muted on canvas",
+    "#4F525D",
+    "#F4F1EA",
+    6.9,
+    4.5,
+    true,
+    "secondary text"
+   ],
+   [
+    "dim on canvas",
+    "#5C606A",
+    "#F4F1EA",
+    5.58,
+    4.5,
+    true,
+    "captions"
+   ],
+   [
+    "ink on surface",
+    "#111111",
+    "#FFFFFF",
+    18.88,
+    4.5,
+    true,
+    "body text"
+   ],
+   [
+    "muted on surface",
+    "#4F525D",
+    "#FFFFFF",
+    7.79,
+    4.5,
+    true,
+    "secondary text"
+   ],
+   [
+    "dim on surface",
+    "#5C606A",
+    "#FFFFFF",
+    6.29,
+    4.5,
+    true,
+    "captions"
+   ],
+   [
+    "ink on sunken",
+    "#111111",
+    "#ECE7DD",
+    15.32,
+    4.5,
+    true,
+    "body text"
+   ],
+   [
+    "muted on sunken",
+    "#4F525D",
+    "#ECE7DD",
+    6.32,
+    4.5,
+    true,
+    "secondary text"
+   ],
+   [
+    "dim on sunken",
+    "#5C606A",
+    "#ECE7DD",
+    5.11,
+    4.5,
+    true,
+    "captions"
+   ],
+   [
+    "ink on selectedRow",
+    "#111111",
+    "#F7F5EF",
+    17.32,
+    4.5,
+    true,
+    "body text"
+   ],
+   [
+    "muted on selectedRow",
+    "#4F525D",
+    "#F7F5EF",
+    7.14,
+    4.5,
+    true,
+    "secondary text"
+   ],
+   [
+    "dim on selectedRow",
+    "#5C606A",
+    "#F7F5EF",
+    5.77,
+    4.5,
+    true,
+    "captions"
+   ],
+   [
+    "mintDark on surface",
+    "#31715F",
+    "#FFFFFF",
+    5.74,
+    4.5,
+    true,
+    "links"
+   ],
+   [
+    "critical on surface",
+    "#C21726",
+    "#FFFFFF",
+    6.1,
+    4.5,
+    true,
+    "error text"
+   ],
+   [
+    "critical on criticalBg",
+    "#C21726",
+    "#FBEBEB",
+    5.28,
+    4.5,
+    true,
+    "error on error row"
+   ],
+   [
+    "warningText on canvas",
+    "#8A5300",
+    "#F4F1EA",
+    5.61,
+    4.5,
+    true,
+    "unsaved changes"
+   ],
+   [
+    "onInk on ink",
+    "#FFFFFF",
+    "#111111",
+    18.88,
+    4.5,
+    true,
+    "primary button text"
+   ],
+   [
+    "onInkMuted on ink",
+    "#E0DACE",
+    "#111111",
+    13.57,
+    3.0,
+    true,
+    "tooltip secondary (large-ish 11px+ on ink: kept at UI min, paired with full-contrast name)"
+   ],
+   [
+    "onDeep on deep",
+    "#F4F1EA",
+    "#1B3139",
+    12.05,
+    4.5,
+    true,
+    "deep island text"
+   ],
+   [
+    "focus on canvas",
+    "#2F5DA8",
+    "#F4F1EA",
+    5.72,
+    3.0,
+    true,
+    "focus ring"
+   ],
+   [
+    "focus on surface",
+    "#2F5DA8",
+    "#FFFFFF",
+    6.46,
+    3.0,
+    true,
+    "focus ring on cards"
+   ],
+   [
+    "online on surface",
+    "#24875F",
+    "#FFFFFF",
+    4.46,
+    3.0,
+    true,
+    "online dot"
+   ],
+   [
+    "offline on surface",
+    "#A3A6AD",
+    "#FFFFFF",
+    2.44,
+    2.4,
+    true,
+    "offline dot (has a text label too)"
+   ],
+   [
+    "hair2 on surface",
+    "#C9C1B2",
+    "#FFFFFF",
+    1.79,
+    1.4,
+    true,
+    "strong hairline (decorative)"
+   ],
+   [
+    "knobOn on mint",
+    "#111111",
+    "#31D891",
+    10.22,
+    3.0,
+    true,
+    "switch knob on the mint track"
+   ],
+   [
+    "btnSecFg on btnSecBg",
+    "#17573C",
+    "#DCF5E8",
+    7.41,
+    4.5,
+    true,
+    "secondary button text"
+   ],
+   [
+    "btnSecFg on btnSecHover",
+    "#17573C",
+    "#C6EEDA",
+    6.75,
+    4.5,
+    true,
+    "secondary button hover"
+   ],
+   [
+    "ink on btnTerBg",
+    "#111111",
+    "#F4F2EE",
+    16.89,
+    4.5,
+    true,
+    "tertiary button text"
+   ],
+   [
+    "ink on btnTerHover",
+    "#111111",
+    "#EAE6DE",
+    15.17,
+    4.5,
+    true,
+    "tertiary button hover"
+   ],
+   [
+    "ink on rowHover",
+    "#111111",
+    "#F6F3EC",
+    17.04,
+    4.5,
+    true,
+    "list row hover"
+   ],
+   [
+    "dim on rowHover",
+    "#5C606A",
+    "#F6F3EC",
+    5.68,
+    4.5,
+    true,
+    "caption on list row hover"
+   ],
+   [
+    "stNotFg on stNotFill",
+    "#45474D",
+    "#E3E0DA",
+    7.05,
+    4.5,
+    true,
+    "Not started pill"
+   ],
+   [
+    "stProgFg on stProgFill",
+    "#5E5600",
+    "#F6F1B8",
+    6.48,
+    4.5,
+    true,
+    "In progress pill"
+   ],
+   [
+    "stCancFg on stCancFill",
+    "#8E1019",
+    "#F6D9DB",
+    7.09,
+    4.5,
+    true,
+    "Cancelled pill"
+   ],
+   [
+    "stDoneFg on stDoneFill",
+    "#17573C",
+    "#D3F2E3",
+    7.13,
+    4.5,
+    true,
+    "Completed pill"
+   ],
+   [
+    "onData on #E9E14B",
+    "#111111",
+    "#E9E14B",
+    13.79,
+    4.5,
+    true,
+    "text on data-1"
+   ],
+   [
+    "onData on #F2914E",
+    "#111111",
+    "#F2914E",
+    8.03,
+    4.5,
+    true,
+    "text on data-2"
+   ],
+   [
+    "onData on #F0A9C6",
+    "#111111",
+    "#F0A9C6",
+    10.07,
+    4.5,
+    true,
+    "text on data-3"
+   ],
+   [
+    "onData on #9DB8E6",
+    "#111111",
+    "#9DB8E6",
+    9.38,
+    4.5,
+    true,
+    "text on data-4"
+   ],
+   [
+    "onData on #A4B86A",
+    "#111111",
+    "#A4B86A",
+    8.67,
+    4.5,
+    true,
+    "text on data-5"
+   ],
+   [
+    "onData on #5DB8AC",
+    "#111111",
+    "#5DB8AC",
+    8.02,
+    4.5,
+    true,
+    "text on data-6"
+   ],
+   [
+    "onData on #D8B98E",
+    "#111111",
+    "#D8B98E",
+    10.12,
+    4.5,
+    true,
+    "text on data-7"
+   ],
+   [
+    "onData on #A3AEBD",
+    "#111111",
+    "#A3AEBD",
+    8.4,
+    4.5,
+    true,
+    "text on data-8"
+   ],
+   [
+    "#82817E on canvas",
+    "#82817E",
+    "#F4F1EA",
+    3.45,
+    3.0,
+    true,
+    "data-1 mark outline on canvas"
+   ],
+   [
+    "#82817E on canvas",
+    "#82817E",
+    "#F4F1EA",
+    3.45,
+    3.0,
+    true,
+    "data-2 mark outline on canvas"
+   ],
+   [
+    "#82817E on canvas",
+    "#82817E",
+    "#F4F1EA",
+    3.45,
+    3.0,
+    true,
+    "data-3 mark outline on canvas"
+   ],
+   [
+    "#82817E on canvas",
+    "#82817E",
+    "#F4F1EA",
+    3.45,
+    3.0,
+    true,
+    "data-4 mark outline on canvas"
+   ],
+   [
+    "#82817E on canvas",
+    "#82817E",
+    "#F4F1EA",
+    3.45,
+    3.0,
+    true,
+    "data-5 mark outline on canvas"
+   ],
+   [
+    "#82817E on canvas",
+    "#82817E",
+    "#F4F1EA",
+    3.45,
+    3.0,
+    true,
+    "data-6 mark outline on canvas"
+   ],
+   [
+    "#82817E on canvas",
+    "#82817E",
+    "#F4F1EA",
+    3.45,
+    3.0,
+    true,
+    "data-7 mark outline on canvas"
+   ],
+   [
+    "#82817E on canvas",
+    "#82817E",
+    "#F4F1EA",
+    3.45,
+    3.0,
+    true,
+    "data-8 mark outline on canvas"
+   ]
+  ]
+ },
+ "dark": {
+  "colors": {
+   "canvas": "#110F0D",
+   "surface": "#1B1916",
+   "sunken": "#25221F",
+   "ink": "#F1EEE9",
+   "onInk": "#110F0D",
+   "onInkMuted": "#35322E",
+   "muted": "#C7C4BD",
+   "dim": "#AEAAA4",
+   "hair": "#35322E",
+   "hair2": "#504D47",
+   "mint": "#4BDC95",
+   "mintMuted": "#54CC8E",
+   "mintDark": "#77E3B7",
+   "online": "#48CD8C",
+   "offline": "#83868C",
+   "deep": "#C8E4E6",
+   "onDeep": "#04191F",
+   "critical": "#FD736D",
+   "criticalBg": "#3B1C1A",
+   "warning": "#F0A646",
+   "warningText": "#F2B966",
+   "focus": "#81B4F6",
+   "inkPressed": "#D1CDC7",
+   "knobOn": "#110F0D",
+   "btnSecBg": "#0D3926",
+   "btnSecFg": "#A9F1CA",
+   "btnSecBorder": "#1B5A3E",
+   "btnSecHover": "#124830",
+   "btnTerBg": "#262420",
+   "btnTerHover": "#302D29",
+   "rowHover": "#211F1C",
+   "selectedRow": "#24211C",
+   "dropBg": "#0F301F",
+   "onData": "#110F0D",
+   "stNotFill": "#302D29",
+   "stNotDot": "#8F9298",
+   "stNotFg": "#DAD7D0",
+   "stProgFill": "#3A3308",
+   "stProgDot": "#E0D653",
+   "stProgFg": "#EEE99A",
+   "stCancFill": "#4B1D1B",
+   "stCancDot": "#FD736D",
+   "stCancFg": "#FECDCB",
+   "stDoneFill": "#0A3723",
+   "stDoneDot": "#48CD8C",
+   "stDoneFg": "#B0EFCC"
+  },
+  "data": [
+   "#E1D644",
+   "#F7945A",
+   "#EBA6C6",
+   "#9AB9EB",
+   "#A7C474",
+   "#61BDB2",
+   "#D5B993",
+   "#9EACBE"
+  ],
+  "tints": [],
+  "oklch": {
+   "canvas": [
+    0.17,
+    0.006,
+    80
+   ],
+   "surface": [
+    0.215,
+    0.006,
+    80
+   ],
+   "sunken": [
+    0.255,
+    0.007,
+    80
+   ],
+   "ink": [
+    0.95,
+    0.008,
+    85
+   ],
+   "onInk": [
+    0.17,
+    0.006,
+    80
+   ],
+   "onInkMuted": [
+    0.32,
+    0.008,
+    80
+   ],
+   "muted": [
+    0.82,
+    0.01,
+    85
+   ],
+   "dim": [
+    0.74,
+    0.01,
+    85
+   ],
+   "hair": [
+    0.32,
+    0.008,
+    80
+   ],
+   "hair2": [
+    0.42,
+    0.01,
+    80
+   ],
+   "mint": [
+    0.8,
+    0.16,
+    158
+   ],
+   "mintMuted": [
+    0.76,
+    0.14,
+    158
+   ],
+   "mintDark": [
+    0.84,
+    0.12,
+    165
+   ],
+   "online": [
+    0.76,
+    0.15,
+    158
+   ],
+   "offline": [
+    0.62,
+    0.01,
+    260
+   ],
+   "deep": [
+    0.9,
+    0.03,
+    200
+   ],
+   "onDeep": [
+    0.2,
+    0.03,
+    220
+   ],
+   "critical": [
+    0.72,
+    0.17,
+    25
+   ],
+   "criticalBg": [
+    0.27,
+    0.05,
+    25
+   ],
+   "warning": [
+    0.78,
+    0.14,
+    70
+   ],
+   "warningText": [
+    0.82,
+    0.12,
+    75
+   ],
+   "focus": [
+    0.76,
+    0.11,
+    255
+   ],
+   "inkPressed": [
+    0.85,
+    0.01,
+    85
+   ],
+   "knobOn": [
+    0.17,
+    0.006,
+    80
+   ],
+   "btnSecBg": [
+    0.31,
+    0.06,
+    160
+   ],
+   "btnSecFg": [
+    0.9,
+    0.09,
+    160
+   ],
+   "btnSecBorder": [
+    0.42,
+    0.08,
+    160
+   ],
+   "btnSecHover": [
+    0.36,
+    0.07,
+    160
+   ],
+   "btnTerBg": [
+    0.26,
+    0.007,
+    80
+   ],
+   "btnTerHover": [
+    0.3,
+    0.008,
+    80
+   ],
+   "rowHover": [
+    0.24,
+    0.007,
+    80
+   ],
+   "selectedRow": [
+    0.25,
+    0.01,
+    80
+   ],
+   "dropBg": [
+    0.28,
+    0.05,
+    158
+   ],
+   "onData": [
+    0.17,
+    0.006,
+    80
+   ],
+   "stNotFill": [
+    0.3,
+    0.008,
+    80
+   ],
+   "stNotDot": [
+    0.66,
+    0.01,
+    260
+   ],
+   "stNotFg": [
+    0.88,
+    0.01,
+    85
+   ],
+   "stProgFill": [
+    0.32,
+    0.06,
+    100
+   ],
+   "stProgDot": [
+    0.86,
+    0.15,
+    105
+   ],
+   "stProgFg": [
+    0.92,
+    0.1,
+    105
+   ],
+   "stCancFill": [
+    0.3,
+    0.07,
+    25
+   ],
+   "stCancDot": [
+    0.72,
+    0.17,
+    25
+   ],
+   "stCancFg": [
+    0.89,
+    0.06,
+    20
+   ],
+   "stDoneFill": [
+    0.3,
+    0.06,
+    160
+   ],
+   "stDoneDot": [
+    0.76,
+    0.15,
+    158
+   ],
+   "stDoneFg": [
+    0.9,
+    0.08,
+    160
+   ]
+  },
+  "contrast": [
+   [
+    "ink on canvas",
+    "#F1EEE9",
+    "#110F0D",
+    16.53,
+    4.5,
+    true,
+    "body text"
+   ],
+   [
+    "muted on canvas",
+    "#C7C4BD",
+    "#110F0D",
+    10.98,
+    4.5,
+    true,
+    "secondary text"
+   ],
+   [
+    "dim on canvas",
+    "#AEAAA4",
+    "#110F0D",
+    8.27,
+    4.5,
+    true,
+    "captions"
+   ],
+   [
+    "ink on surface",
+    "#F1EEE9",
+    "#1B1916",
+    15.16,
+    4.5,
+    true,
+    "body text"
+   ],
+   [
+    "muted on surface",
+    "#C7C4BD",
+    "#1B1916",
+    10.07,
+    4.5,
+    true,
+    "secondary text"
+   ],
+   [
+    "dim on surface",
+    "#AEAAA4",
+    "#1B1916",
+    7.59,
+    4.5,
+    true,
+    "captions"
+   ],
+   [
+    "ink on sunken",
+    "#F1EEE9",
+    "#25221F",
+    13.67,
+    4.5,
+    true,
+    "body text"
+   ],
+   [
+    "muted on sunken",
+    "#C7C4BD",
+    "#25221F",
+    9.09,
+    4.5,
+    true,
+    "secondary text"
+   ],
+   [
+    "dim on sunken",
+    "#AEAAA4",
+    "#25221F",
+    6.85,
+    4.5,
+    true,
+    "captions"
+   ],
+   [
+    "ink on selectedRow",
+    "#F1EEE9",
+    "#24211C",
+    13.86,
+    4.5,
+    true,
+    "body text"
+   ],
+   [
+    "muted on selectedRow",
+    "#C7C4BD",
+    "#24211C",
+    9.21,
+    4.5,
+    true,
+    "secondary text"
+   ],
+   [
+    "dim on selectedRow",
+    "#AEAAA4",
+    "#24211C",
+    6.94,
+    4.5,
+    true,
+    "captions"
+   ],
+   [
+    "mintDark on surface",
+    "#77E3B7",
+    "#1B1916",
+    11.24,
+    4.5,
+    true,
+    "links"
+   ],
+   [
+    "critical on surface",
+    "#FD736D",
+    "#1B1916",
+    6.56,
+    4.5,
+    true,
+    "error text"
+   ],
+   [
+    "critical on criticalBg",
+    "#FD736D",
+    "#3B1C1A",
+    5.74,
+    4.5,
+    true,
+    "error on error row"
+   ],
+   [
+    "warningText on canvas",
+    "#F2B966",
+    "#110F0D",
+    10.84,
+    4.5,
+    true,
+    "unsaved changes"
+   ],
+   [
+    "onInk on ink",
+    "#110F0D",
+    "#F1EEE9",
+    16.53,
+    4.5,
+    true,
+    "primary button text"
+   ],
+   [
+    "onInkMuted on ink",
+    "#35322E",
+    "#F1EEE9",
+    11.02,
+    3.0,
+    true,
+    "tooltip secondary (large-ish 11px+ on ink: kept at UI min, paired with full-contrast name)"
+   ],
+   [
+    "onDeep on deep",
+    "#04191F",
+    "#C8E4E6",
+    13.48,
+    4.5,
+    true,
+    "deep island text"
+   ],
+   [
+    "focus on canvas",
+    "#81B4F6",
+    "#110F0D",
+    8.92,
+    3.0,
+    true,
+    "focus ring"
+   ],
+   [
+    "focus on surface",
+    "#81B4F6",
+    "#1B1916",
+    8.18,
+    3.0,
+    true,
+    "focus ring on cards"
+   ],
+   [
+    "online on surface",
+    "#48CD8C",
+    "#1B1916",
+    8.68,
+    3.0,
+    true,
+    "online dot"
+   ],
+   [
+    "offline on surface",
+    "#83868C",
+    "#1B1916",
+    4.81,
+    2.4,
+    true,
+    "offline dot (has a text label too)"
+   ],
+   [
+    "hair2 on surface",
+    "#504D47",
+    "#1B1916",
+    2.08,
+    1.4,
+    true,
+    "strong hairline (decorative)"
+   ],
+   [
+    "knobOn on mint",
+    "#110F0D",
+    "#4BDC95",
+    10.9,
+    3.0,
+    true,
+    "switch knob on the mint track"
+   ],
+   [
+    "btnSecFg on btnSecBg",
+    "#A9F1CA",
+    "#0D3926",
+    9.89,
+    4.5,
+    true,
+    "secondary button text"
+   ],
+   [
+    "btnSecFg on btnSecHover",
+    "#A9F1CA",
+    "#124830",
+    8.08,
+    4.5,
+    true,
+    "secondary button hover"
+   ],
+   [
+    "ink on btnTerBg",
+    "#F1EEE9",
+    "#262420",
+    13.39,
+    4.5,
+    true,
+    "tertiary button text"
+   ],
+   [
+    "ink on btnTerHover",
+    "#F1EEE9",
+    "#302D29",
+    11.84,
+    4.5,
+    true,
+    "tertiary button hover"
+   ],
+   [
+    "ink on rowHover",
+    "#F1EEE9",
+    "#211F1C",
+    14.21,
+    4.5,
+    true,
+    "list row hover"
+   ],
+   [
+    "dim on rowHover",
+    "#AEAAA4",
+    "#211F1C",
+    7.11,
+    4.5,
+    true,
+    "caption on list row hover"
+   ],
+   [
+    "stNotFg on stNotFill",
+    "#DAD7D0",
+    "#302D29",
+    9.53,
+    4.5,
+    true,
+    "Not started pill"
+   ],
+   [
+    "stProgFg on stProgFill",
+    "#EEE99A",
+    "#3A3308",
+    10.11,
+    4.5,
+    true,
+    "In progress pill"
+   ],
+   [
+    "stCancFg on stCancFill",
+    "#FECDCB",
+    "#4B1D1B",
+    9.93,
+    4.5,
+    true,
+    "Cancelled pill"
+   ],
+   [
+    "stDoneFg on stDoneFill",
+    "#B0EFCC",
+    "#0A3723",
+    10.14,
+    4.5,
+    true,
+    "Completed pill"
+   ],
+   [
+    "onData on #E1D644",
+    "#110F0D",
+    "#E1D644",
+    12.66,
+    4.5,
+    true,
+    "text on data-1"
+   ],
+   [
+    "onData on #F7945A",
+    "#110F0D",
+    "#F7945A",
+    8.51,
+    4.5,
+    true,
+    "text on data-2"
+   ],
+   [
+    "onData on #EBA6C6",
+    "#110F0D",
+    "#EBA6C6",
+    9.84,
+    4.5,
+    true,
+    "text on data-3"
+   ],
+   [
+    "onData on #9AB9EB",
+    "#110F0D",
+    "#9AB9EB",
+    9.58,
+    4.5,
+    true,
+    "text on data-4"
+   ],
+   [
+    "onData on #A7C474",
+    "#110F0D",
+    "#A7C474",
+    9.83,
+    4.5,
+    true,
+    "text on data-5"
+   ],
+   [
+    "onData on #61BDB2",
+    "#110F0D",
+    "#61BDB2",
+    8.59,
+    4.5,
+    true,
+    "text on data-6"
+   ],
+   [
+    "onData on #D5B993",
+    "#110F0D",
+    "#D5B993",
+    10.19,
+    4.5,
+    true,
+    "text on data-7"
+   ],
+   [
+    "onData on #9EACBE",
+    "#110F0D",
+    "#9EACBE",
+    8.29,
+    4.5,
+    true,
+    "text on data-8"
+   ],
+   [
+    "#E1D644 on canvas",
+    "#E1D644",
+    "#110F0D",
+    12.66,
+    3.0,
+    true,
+    "data-1 mark outline on canvas"
+   ],
+   [
+    "#F7945A on canvas",
+    "#F7945A",
+    "#110F0D",
+    8.51,
+    3.0,
+    true,
+    "data-2 mark outline on canvas"
+   ],
+   [
+    "#EBA6C6 on canvas",
+    "#EBA6C6",
+    "#110F0D",
+    9.84,
+    3.0,
+    true,
+    "data-3 mark outline on canvas"
+   ],
+   [
+    "#9AB9EB on canvas",
+    "#9AB9EB",
+    "#110F0D",
+    9.58,
+    3.0,
+    true,
+    "data-4 mark outline on canvas"
+   ],
+   [
+    "#A7C474 on canvas",
+    "#A7C474",
+    "#110F0D",
+    9.83,
+    3.0,
+    true,
+    "data-5 mark outline on canvas"
+   ],
+   [
+    "#61BDB2 on canvas",
+    "#61BDB2",
+    "#110F0D",
+    8.59,
+    3.0,
+    true,
+    "data-6 mark outline on canvas"
+   ],
+   [
+    "#D5B993 on canvas",
+    "#D5B993",
+    "#110F0D",
+    10.19,
+    3.0,
+    true,
+    "data-7 mark outline on canvas"
+   ],
+   [
+    "#9EACBE on canvas",
+    "#9EACBE",
+    "#110F0D",
+    8.29,
+    3.0,
+    true,
+    "data-8 mark outline on canvas"
+   ]
+  ]
+ },
+ "play": {
+  "colors": {
+   "canvas": "#F4EAD5",
+   "surface": "#FFFFFF",
+   "sunken": "#ECE0C8",
+   "ink": "#111111",
+   "onInk": "#FFFFFF",
+   "onInkMuted": "#E0DACE",
+   "muted": "#4F525D",
+   "dim": "#5C606A",
+   "hair": "#E2D6C2",
+   "hair2": "#CABCA5",
+   "mint": "#31D891",
+   "mintMuted": "#23875F",
+   "mintDark": "#31715F",
+   "online": "#23875F",
+   "offline": "#A3A6AD",
+   "deep": "#1B3139",
+   "onDeep": "#F4F1EA",
+   "critical": "#C21726",
+   "criticalBg": "#FBEBEB",
+   "warning": "#C77700",
+   "warningText": "#8A5301",
+   "focus": "#2F5DA8",
+   "inkPressed": "#2A2A2A",
+   "knobOn": "#111111",
+   "btnSecBg": "#DCF5E8",
+   "btnSecFg": "#17573C",
+   "btnSecBorder": "#A8E3C6",
+   "btnSecHover": "#C6EEDA",
+   "btnTerBg": "#F4F2EE",
+   "btnTerHover": "#EAE6DE",
+   "rowHover": "#F6F3EC",
+   "selectedRow": "#F8F1E3",
+   "dropBg": "#EAF8F1",
+   "onData": "#111111",
+   "stNotFill": "#E3E0DA",
+   "stNotDot": "#8A8D96",
+   "stNotFg": "#45474D",
+   "stProgFill": "#F6F1B8",
+   "stProgDot": "#B5A800",
+   "stProgFg": "#5E5600",
+   "stCancFill": "#F6D9DB",
+   "stCancDot": "#C21726",
+   "stCancFg": "#8E1019",
+   "stDoneFill": "#D3F2E3",
+   "stDoneDot": "#23875F",
+   "stDoneFg": "#17573C"
+  },
+  "data": [
+   "#E9E14B",
+   "#F2914E",
+   "#F0A9C6",
+   "#9DB8E6",
+   "#A4B86A",
+   "#5DB8AC",
+   "#D8B98E",
+   "#A3AEBD"
+  ],
+  "tints": [
+   "#F4F1C3",
+   "#FEE1D2",
+   "#FEE2EE",
+   "#E1ECFE",
+   "#E3F2CE",
+   "#CBF6EF",
+   "#F9E8D2"
+  ],
+  "oklch": {
+   "canvas": [
+    0.94,
+    0.03,
+    85
+   ],
+   "surface": [
+    1.0,
+    0.0,
+    89.9
+   ],
+   "sunken": [
+    0.91,
+    0.035,
+    85
+   ],
+   "ink": [
+    0.178,
+    0.0,
+    89.9
+   ],
+   "onInk": [
+    1.0,
+    0.0,
+    89.9
+   ],
+   "onInkMuted": [
+    0.89,
+    0.017,
+    84.6
+   ],
+   "muted": [
+    0.44,
+    0.018,
+    273.5
+   ],
+   "dim": [
+    0.489,
+    0.017,
+    268.3
+   ],
+   "hair": [
+    0.88,
+    0.03,
+    80
+   ],
+   "hair2": [
+    0.8,
+    0.035,
+    80
+   ],
+   "mint": [
+    0.783,
+    0.167,
+    159.3
+   ],
+   "mintMuted": [
+    0.557,
+    0.11,
+    161.7
+   ],
+   "mintDark": [
+    0.501,
+    0.072,
+    172.3
+   ],
+   "online": [
+    0.557,
+    0.11,
+    161.7
+   ],
+   "offline": [
+    0.725,
+    0.011,
+    267.3
+   ],
+   "deep": [
+    0.298,
+    0.031,
+    223.2
+   ],
+   "onDeep": [
+    0.959,
+    0.01,
+    87.5
+   ],
+   "critical": [
+    0.521,
+    0.2,
+    24.8
+   ],
+   "criticalBg": [
+    0.953,
+    0.017,
+    17.5
+   ],
+   "warning": [
+    0.642,
+    0.144,
+    65.0
+   ],
+   "warningText": [
+    0.494,
+    0.109,
+    66.9
+   ],
+   "focus": [
+    0.486,
+    0.131,
+    259.7
+   ],
+   "inkPressed": [
+    0.285,
+    0.0,
+    89.9
+   ],
+   "knobOn": [
+    0.178,
+    0.0,
+    89.9
+   ],
+   "btnSecBg": [
+    0.948,
+    0.031,
+    163.2
+   ],
+   "btnSecFg": [
+    0.409,
+    0.079,
+    161.2
+   ],
+   "btnSecBorder": [
+    0.868,
+    0.072,
+    163.1
+   ],
+   "btnSecHover": [
+    0.915,
+    0.05,
+    163.6
+   ],
+   "btnTerBg": [
+    0.962,
+    0.006,
+    84.6
+   ],
+   "btnTerHover": [
+    0.926,
+    0.012,
+    84.6
+   ],
+   "rowHover": [
+    0.965,
+    0.01,
+    87.5
+   ],
+   "selectedRow": [
+    0.96,
+    0.02,
+    85
+   ],
+   "dropBg": [
+    0.967,
+    0.017,
+    164.7
+   ],
+   "onData": [
+    0.178,
+    0.0,
+    89.9
+   ],
+   "stNotFill": [
+    0.907,
+    0.009,
+    84.6
+   ],
+   "stNotDot": [
+    0.644,
+    0.014,
+    271.2
+   ],
+   "stNotFg": [
+    0.398,
+    0.01,
+    271.1
+   ],
+   "stProgFill": [
+    0.948,
+    0.073,
+    103.5
+   ],
+   "stProgDot": [
+    0.72,
+    0.152,
+    104.0
+   ],
+   "stProgFg": [
+    0.447,
+    0.094,
+    103.3
+   ],
+   "stCancFill": [
+    0.91,
+    0.032,
+    13.0
+   ],
+   "stCancDot": [
+    0.521,
+    0.2,
+    24.8
+   ],
+   "stCancFg": [
+    0.415,
+    0.158,
+    25.1
+   ],
+   "stDoneFill": [
+    0.935,
+    0.038,
+    164.9
+   ],
+   "stDoneDot": [
+    0.557,
+    0.11,
+    161.7
+   ],
+   "stDoneFg": [
+    0.409,
+    0.079,
+    161.2
+   ]
+  },
+  "contrast": [
+   [
+    "ink on canvas",
+    "#111111",
+    "#F4EAD5",
+    15.8,
+    4.5,
+    true,
+    "body text"
+   ],
+   [
+    "muted on canvas",
+    "#4F525D",
+    "#F4EAD5",
+    6.52,
+    4.5,
+    true,
+    "secondary text"
+   ],
+   [
+    "dim on canvas",
+    "#5C606A",
+    "#F4EAD5",
+    5.27,
+    4.5,
+    true,
+    "captions"
+   ],
+   [
+    "ink on surface",
+    "#111111",
+    "#FFFFFF",
+    18.88,
+    4.5,
+    true,
+    "body text"
+   ],
+   [
+    "muted on surface",
+    "#4F525D",
+    "#FFFFFF",
+    7.79,
+    4.5,
+    true,
+    "secondary text"
+   ],
+   [
+    "dim on surface",
+    "#5C606A",
+    "#FFFFFF",
+    6.29,
+    4.5,
+    true,
+    "captions"
+   ],
+   [
+    "ink on sunken",
+    "#111111",
+    "#ECE0C8",
+    14.44,
+    4.5,
+    true,
+    "body text"
+   ],
+   [
+    "muted on sunken",
+    "#4F525D",
+    "#ECE0C8",
+    5.95,
+    4.5,
+    true,
+    "secondary text"
+   ],
+   [
+    "dim on sunken",
+    "#5C606A",
+    "#ECE0C8",
+    4.81,
+    4.5,
+    true,
+    "captions"
+   ],
+   [
+    "ink on selectedRow",
+    "#111111",
+    "#F8F1E3",
+    16.8,
+    4.5,
+    true,
+    "body text"
+   ],
+   [
+    "muted on selectedRow",
+    "#4F525D",
+    "#F8F1E3",
+    6.93,
+    4.5,
+    true,
+    "secondary text"
+   ],
+   [
+    "dim on selectedRow",
+    "#5C606A",
+    "#F8F1E3",
+    5.6,
+    4.5,
+    true,
+    "captions"
+   ],
+   [
+    "mintDark on surface",
+    "#31715F",
+    "#FFFFFF",
+    5.74,
+    4.5,
+    true,
+    "links"
+   ],
+   [
+    "critical on surface",
+    "#C21726",
+    "#FFFFFF",
+    6.1,
+    4.5,
+    true,
+    "error text"
+   ],
+   [
+    "critical on criticalBg",
+    "#C21726",
+    "#FBEBEB",
+    5.28,
+    4.5,
+    true,
+    "error on error row"
+   ],
+   [
+    "warningText on canvas",
+    "#8A5301",
+    "#F4EAD5",
+    5.3,
+    4.5,
+    true,
+    "unsaved changes"
+   ],
+   [
+    "onInk on ink",
+    "#FFFFFF",
+    "#111111",
+    18.88,
+    4.5,
+    true,
+    "primary button text"
+   ],
+   [
+    "onInkMuted on ink",
+    "#E0DACE",
+    "#111111",
+    13.57,
+    3.0,
+    true,
+    "tooltip secondary (large-ish 11px+ on ink: kept at UI min, paired with full-contrast name)"
+   ],
+   [
+    "onDeep on deep",
+    "#F4F1EA",
+    "#1B3139",
+    12.05,
+    4.5,
+    true,
+    "deep island text"
+   ],
+   [
+    "focus on canvas",
+    "#2F5DA8",
+    "#F4EAD5",
+    5.4,
+    3.0,
+    true,
+    "focus ring"
+   ],
+   [
+    "focus on surface",
+    "#2F5DA8",
+    "#FFFFFF",
+    6.46,
+    3.0,
+    true,
+    "focus ring on cards"
+   ],
+   [
+    "online on surface",
+    "#23875F",
+    "#FFFFFF",
+    4.47,
+    3.0,
+    true,
+    "online dot"
+   ],
+   [
+    "offline on surface",
+    "#A3A6AD",
+    "#FFFFFF",
+    2.44,
+    2.4,
+    true,
+    "offline dot (has a text label too)"
+   ],
+   [
+    "hair2 on surface",
+    "#CABCA5",
+    "#FFFFFF",
+    1.87,
+    1.4,
+    true,
+    "strong hairline (decorative)"
+   ],
+   [
+    "knobOn on mint",
+    "#111111",
+    "#31D891",
+    10.22,
+    3.0,
+    true,
+    "switch knob on the mint track"
+   ],
+   [
+    "btnSecFg on btnSecBg",
+    "#17573C",
+    "#DCF5E8",
+    7.41,
+    4.5,
+    true,
+    "secondary button text"
+   ],
+   [
+    "btnSecFg on btnSecHover",
+    "#17573C",
+    "#C6EEDA",
+    6.75,
+    4.5,
+    true,
+    "secondary button hover"
+   ],
+   [
+    "ink on btnTerBg",
+    "#111111",
+    "#F4F2EE",
+    16.89,
+    4.5,
+    true,
+    "tertiary button text"
+   ],
+   [
+    "ink on btnTerHover",
+    "#111111",
+    "#EAE6DE",
+    15.17,
+    4.5,
+    true,
+    "tertiary button hover"
+   ],
+   [
+    "ink on rowHover",
+    "#111111",
+    "#F6F3EC",
+    17.04,
+    4.5,
+    true,
+    "list row hover"
+   ],
+   [
+    "dim on rowHover",
+    "#5C606A",
+    "#F6F3EC",
+    5.68,
+    4.5,
+    true,
+    "caption on list row hover"
+   ],
+   [
+    "stNotFg on stNotFill",
+    "#45474D",
+    "#E3E0DA",
+    7.05,
+    4.5,
+    true,
+    "Not started pill"
+   ],
+   [
+    "stProgFg on stProgFill",
+    "#5E5600",
+    "#F6F1B8",
+    6.48,
+    4.5,
+    true,
+    "In progress pill"
+   ],
+   [
+    "stCancFg on stCancFill",
+    "#8E1019",
+    "#F6D9DB",
+    7.09,
+    4.5,
+    true,
+    "Cancelled pill"
+   ],
+   [
+    "stDoneFg on stDoneFill",
+    "#17573C",
+    "#D3F2E3",
+    7.13,
+    4.5,
+    true,
+    "Completed pill"
+   ],
+   [
+    "onData on #E9E14B",
+    "#111111",
+    "#E9E14B",
+    13.79,
+    4.5,
+    true,
+    "text on data-1"
+   ],
+   [
+    "onData on #F2914E",
+    "#111111",
+    "#F2914E",
+    8.03,
+    4.5,
+    true,
+    "text on data-2"
+   ],
+   [
+    "onData on #F0A9C6",
+    "#111111",
+    "#F0A9C6",
+    10.07,
+    4.5,
+    true,
+    "text on data-3"
+   ],
+   [
+    "onData on #9DB8E6",
+    "#111111",
+    "#9DB8E6",
+    9.38,
+    4.5,
+    true,
+    "text on data-4"
+   ],
+   [
+    "onData on #A4B86A",
+    "#111111",
+    "#A4B86A",
+    8.67,
+    4.5,
+    true,
+    "text on data-5"
+   ],
+   [
+    "onData on #5DB8AC",
+    "#111111",
+    "#5DB8AC",
+    8.02,
+    4.5,
+    true,
+    "text on data-6"
+   ],
+   [
+    "onData on #D8B98E",
+    "#111111",
+    "#D8B98E",
+    10.12,
+    4.5,
+    true,
+    "text on data-7"
+   ],
+   [
+    "onData on #A3AEBD",
+    "#111111",
+    "#A3AEBD",
+    8.4,
+    4.5,
+    true,
+    "text on data-8"
+   ],
+   [
+    "#827E73 on canvas",
+    "#827E73",
+    "#F4EAD5",
+    3.39,
+    3.0,
+    true,
+    "data-1 mark outline on canvas"
+   ],
+   [
+    "#827E73 on canvas",
+    "#827E73",
+    "#F4EAD5",
+    3.39,
+    3.0,
+    true,
+    "data-2 mark outline on canvas"
+   ],
+   [
+    "#827E73 on canvas",
+    "#827E73",
+    "#F4EAD5",
+    3.39,
+    3.0,
+    true,
+    "data-3 mark outline on canvas"
+   ],
+   [
+    "#827E73 on canvas",
+    "#827E73",
+    "#F4EAD5",
+    3.39,
+    3.0,
+    true,
+    "data-4 mark outline on canvas"
+   ],
+   [
+    "#827E73 on canvas",
+    "#827E73",
+    "#F4EAD5",
+    3.39,
+    3.0,
+    true,
+    "data-5 mark outline on canvas"
+   ],
+   [
+    "#827E73 on canvas",
+    "#827E73",
+    "#F4EAD5",
+    3.39,
+    3.0,
+    true,
+    "data-6 mark outline on canvas"
+   ],
+   [
+    "#827E73 on canvas",
+    "#827E73",
+    "#F4EAD5",
+    3.39,
+    3.0,
+    true,
+    "data-7 mark outline on canvas"
+   ],
+   [
+    "#827E73 on canvas",
+    "#827E73",
+    "#F4EAD5",
+    3.39,
+    3.0,
+    true,
+    "data-8 mark outline on canvas"
+   ],
+   [
+    "#111111 on #F4F1C3",
+    "#111111",
+    "#F4F1C3",
+    16.38,
+    4.5,
+    true,
+    "ink on play tint 1"
+   ],
+   [
+    "#5C606A on #F4F1C3",
+    "#5C606A",
+    "#F4F1C3",
+    5.46,
+    4.5,
+    true,
+    "captions on play tint 1"
+   ],
+   [
+    "#111111 on #FEE1D2",
+    "#111111",
+    "#FEE1D2",
+    15.21,
+    4.5,
+    true,
+    "ink on play tint 2"
+   ],
+   [
+    "#5C606A on #FEE1D2",
+    "#5C606A",
+    "#FEE1D2",
+    5.07,
+    4.5,
+    true,
+    "captions on play tint 2"
+   ],
+   [
+    "#111111 on #FEE2EE",
+    "#111111",
+    "#FEE2EE",
+    15.58,
+    4.5,
+    true,
+    "ink on play tint 3"
+   ],
+   [
+    "#5C606A on #FEE2EE",
+    "#5C606A",
+    "#FEE2EE",
+    5.19,
+    4.5,
+    true,
+    "captions on play tint 3"
+   ],
+   [
+    "#111111 on #E1ECFE",
+    "#111111",
+    "#E1ECFE",
+    15.85,
+    4.5,
+    true,
+    "ink on play tint 4"
+   ],
+   [
+    "#5C606A on #E1ECFE",
+    "#5C606A",
+    "#E1ECFE",
+    5.28,
+    4.5,
+    true,
+    "captions on play tint 4"
+   ],
+   [
+    "#111111 on #E3F2CE",
+    "#111111",
+    "#E3F2CE",
+    16.06,
+    4.5,
+    true,
+    "ink on play tint 5"
+   ],
+   [
+    "#5C606A on #E3F2CE",
+    "#5C606A",
+    "#E3F2CE",
+    5.35,
+    4.5,
+    true,
+    "captions on play tint 5"
+   ],
+   [
+    "#111111 on #CBF6EF",
+    "#111111",
+    "#CBF6EF",
+    16.16,
+    4.5,
+    true,
+    "ink on play tint 6"
+   ],
+   [
+    "#5C606A on #CBF6EF",
+    "#5C606A",
+    "#CBF6EF",
+    5.39,
+    4.5,
+    true,
+    "captions on play tint 6"
+   ],
+   [
+    "#111111 on #F9E8D2",
+    "#111111",
+    "#F9E8D2",
+    15.74,
+    4.5,
+    true,
+    "ink on play tint 7"
+   ],
+   [
+    "#5C606A on #F9E8D2",
+    "#5C606A",
+    "#F9E8D2",
+    5.25,
+    4.5,
+    true,
+    "captions on play tint 7"
+   ]
+  ]
+ }
+}

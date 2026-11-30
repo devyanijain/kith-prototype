@@ -1,0 +1,159 @@
+/* Interaction states only. Layout and look are inline in components.js
+   so the same markup renders on the design canvas. */
+html, body { margin: 0; background: #F4F1EA; }
+* { -webkit-font-smoothing: antialiased; }
+button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-visible, g[role="button"]:focus-visible {
+  outline: 2px dashed #2F5DA8; outline-offset: 2px;
+}
+
+
+.k-icon:not(:disabled):hover { background: #ECE7DD !important; }
+.k-chip:hover { border-color: #111 !important; }
+.k-ref:hover .k-ref-arrow { color: #111 !important; }
+.k-ref:hover { background: #FBF9F5; }
+.k-tl-dot:hover circle { stroke-width: 3; }
+.k-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.k-scroll::-webkit-scrollbar-thumb { background: #C9C1B2; border-radius: 8px; }
+.k-shimmer { animation: k-pulse 1.2s ease-in-out infinite; }
+@keyframes k-pulse { 0%, 100% { opacity: 1 } 50% { opacity: .45 } }
+.k-toast { position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%); background: #111; color: #fff; padding: var(--k-s12) var(--k-s20); border-radius: 999px; font: 13px/20px "Plus Jakarta Sans", "DM Sans", sans-serif; z-index: 100; }
+.k-dev { position: fixed; bottom: 12px; right: 12px; display: flex; gap: var(--k-s4); align-items: center; padding: var(--k-s8) var(--k-s8); border-radius: 999px; background: rgba(17,17,17,.88); z-index: 90; font: 12px/16px "DM Sans", sans-serif; }
+.k-dev span { color: #31D891; padding: 0 var(--k-s8); }
+.k-dev a { color: #fff; text-decoration: none; padding: var(--k-s4) var(--k-s8); border-radius: 999px; }
+.k-dev a:hover { background: rgba(255,255,255,.15); }
+@media (prefers-reduced-motion: reduce) { .k-shimmer { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .k-switch-btn span { transition: none !important; } }
+.k-seg-item:hover[aria-pressed="false"] { background: #ECE7DD !important; }
+.k-more:hover { background: #ECE7DD !important; }
+.k-btn-ghost:not(:disabled):hover { background: #ECE7DD !important; }
+.k-btn-danger:not(:disabled):hover { background: #FBEBEB !important; }
+.k-btn-primary:not(:disabled):active { background: #2A2A2A !important; border-color: #2A2A2A !important; }
+.k-btn-secondary:not(:disabled):active, .k-btn-ghost:not(:disabled):active { background: #E0DACE !important; }
+.k-pill:hover { background: #ECE7DD !important; }
+.k-refcard:hover { border-color: #111 !important; background: #fff !important; }
+.k-spin { animation: k-rot .8s linear infinite; }
+@keyframes k-rot { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .k-spin { animation: none; } }
+/* Theme-aware hovers and page floor. Colours match prototype/themes.json. */
+html[data-theme="dark"], html[data-theme="dark"] body { background: #110F0D; color-scheme: dark; }
+html[data-theme="play"], html[data-theme="play"] body { background: #F4EAD5; }
+html[data-theme="dark"] .k-btn-secondary:not(:disabled):hover, html[data-theme="dark"] .k-btn-ghost:not(:disabled):hover, html[data-theme="dark"] .k-icon:not(:disabled):hover, html[data-theme="dark"] .k-pill:hover, html[data-theme="dark"] .k-more:hover, html[data-theme="dark"] .k-seg-item:hover[aria-pressed="false"] { background: #25221F !important; }
+html[data-theme="dark"] .k-ref:hover { background: #25221F; }
+html[data-theme="dark"] .k-btn-danger:not(:disabled):hover { background: #3A1C1A !important; }
+html[data-theme="dark"] .k-chip:hover, html[data-theme="dark"] .k-refcard:hover { border-color: #F1EEE9 !important; }
+html[data-theme="dark"] .k-refcard:hover { background: #1B1916 !important; }
+html[data-theme="dark"] button:focus-visible, html[data-theme="dark"] a:focus-visible, html[data-theme="dark"] input:focus-visible { outline-color: #81B4F6; }
+/* Prototype only: the footer tab bar sticks to the bottom of the screen. */
+.k-footer { position: sticky; bottom: 0; }
+@media (max-width: 1023px) { .k-dev { display: none !important; } }
+.k-tool:hover { border-color: #111 !important; } .k-tool:hover .k-ref-arrow { color: #111 !important; }
+html[data-theme="dark"] .k-tool:hover { border-color: #F1EEE9 !important; }
+
+/* ---------- Prototype: the app fits the window (desktop). Panels scroll inside. ---------- */
+@media (min-width: 1024px) {
+  html, body { height: 100%; overflow: hidden; }
+  #app { height: 100%; }
+  .k-app { height: 100dvh !important; min-height: 0 !important; overflow: hidden; }
+  .k-app > .k-body, .k-app > .k-split { flex: 1 1 auto; min-height: 0 !important; }
+  .k-map { height: 100%; min-height: 0; }
+  .k-map > div:nth-child(2) { min-height: 0 !important; }
+  .k-panel { height: 100%; overflow-y: auto !important; overscroll-behavior: contain; }
+  .k-split > main, .k-split > div, .k-llm-info, .k-llm-rail, .k-snav { min-height: 0; overflow-y: auto; }
+  .k-split > div { display: flex; flex-direction: column; }
+  .k-llm-body { min-height: 0; overflow-y: auto; scroll-behavior: smooth; }
+}
+
+/* Map: zoom happens inside the map box only; the box clips. */
+[data-map] { overflow: hidden !important; touch-action: none; }
+[data-map].k-panning { cursor: grabbing; }
+/* Map node hover: darker border. */
+/* Map hover: the dot keeps its own colour, a shade deeper, with a slightly heavier edge. */
+.k-node:hover circle, .k-dot:hover { filter: brightness(.9) saturate(1.15); stroke-width: 3 !important; }
+
+/* Panel transitions between questions: old content fades out to the left, new content slides in from the right. */
+.k-leave { animation: k-leave .14s ease-in forwards; }
+.k-enter { animation: k-enter .26s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes k-leave { to { opacity: 0; transform: translateX(-24px); } }
+@keyframes k-enter { from { opacity: 0; transform: translateX(32px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .k-leave, .k-enter { animation: none !important; } }
+@media (min-width: 1024px) {
+  .k-app-llm .k-split > div { overflow: hidden !important; }
+  .k-app-llm .k-split > div > .k-llm-body { flex: 1 1 auto; }
+}
+[data-map], .k-map svg { user-select: none; -webkit-user-select: none; }
+/* Buttons: primary, secondary (green), tertiary (off-white). */
+.k-btn-primary:not(:disabled):hover { background: #2A2A2A !important; border-color: #2A2A2A !important; }
+.k-btn-secondary:not(:disabled):hover { background: #C6EEDA !important; }
+.k-btn-tertiary:not(:disabled):hover { background: #EAE6DE !important; }
+.k-btn-primary:not(:disabled):active { background: #4F525D !important; }
+html[data-theme="dark"] .k-btn-primary:not(:disabled):hover { background: #D6D3CE !important; border-color: #D6D3CE !important; }
+html[data-theme="dark"] .k-btn-secondary:not(:disabled):hover { background: #1F4A37 !important; }
+html[data-theme="dark"] .k-btn-tertiary:not(:disabled):hover { background: #33302C !important; }
+.k-more:hover { background: #EAE6DE !important; }
+/* List rows: 8px rounded hover. */
+.k-row:hover, .k-ref.k-row:hover { background: #F6F3EC !important; }
+html[data-theme="dark"] .k-row:hover { background: #25221F !important; }
+.k-navitem:hover[aria-current="false"] { background: #ECE7DD !important; }
+html[data-theme="dark"] .k-navitem:hover[aria-current="false"] { background: #25221F !important; }
+
+/* ---- Map view switch: the segmented thumb slides, the chart spins in ---- */
+.k-seg-thumb { position: absolute; z-index: 0; border-radius: 999px; pointer-events: none;
+  transition: transform .34s cubic-bezier(.3,1.45,.5,1), width .34s cubic-bezier(.3,1.45,.5,1); }
+.k-seg .k-seg-item { position: relative; z-index: 1; transition: color .2s ease .08s; }
+.k-map-swap { animation: kMapSwap .6s cubic-bezier(.2,.9,.25,1.12) both; transform-origin: 50% 50%; }
+@keyframes kMapSwap { 0% { opacity: 0; transform: scale(.84) rotate(-12deg); filter: blur(6px); } 55% { opacity: 1; filter: blur(0); } 100% { opacity: 1; transform: none; } }
+.k-map-pop .k-node { animation: kNodePop .52s cubic-bezier(.3,1.6,.5,1) both; transform-box: fill-box; transform-origin: center; }
+.k-map-pop .k-node:nth-of-type(3n+1) { animation-delay: .06s; }
+.k-map-pop .k-node:nth-of-type(3n+2) { animation-delay: .12s; }
+.k-map-pop .k-node:nth-of-type(3n) { animation-delay: .18s; }
+@keyframes kNodePop { from { transform: scale(0); opacity: 0; } }
+
+/* ---- Back, close, home <-> answer: the columns morph into place (View Transitions) ---- */
+.k-top { view-transition-name: kith-top; }
+.k-map { view-transition-name: kith-map; }
+#k-panel { view-transition-name: kith-panel; }
+::view-transition-group(kith-map), ::view-transition-group(kith-panel) { animation-duration: .46s; animation-timing-function: cubic-bezier(.2,.8,.2,1); overflow: clip; }
+::view-transition-old(kith-map), ::view-transition-new(kith-map),
+::view-transition-old(kith-panel), ::view-transition-new(kith-panel) { height: 100%; width: auto; object-fit: none; object-position: left top; }
+::view-transition-old(kith-map), ::view-transition-old(kith-panel) { animation: kVtOut .22s ease-in both; }
+::view-transition-new(kith-map), ::view-transition-new(kith-panel) { animation: kVtIn .36s cubic-bezier(.2,.8,.2,1) .1s both; }
+@keyframes kVtOut { to { opacity: 0; } }
+@keyframes kVtIn { from { opacity: 0; } }
+html[data-vt="back"]::view-transition-old(kith-panel) { animation: kVtBackOut .24s ease-in both; }
+html[data-vt="back"]::view-transition-new(kith-panel) { animation: kVtBackIn .38s cubic-bezier(.2,.8,.2,1) .08s both; }
+@keyframes kVtBackOut { to { opacity: 0; transform: translateX(32px); } }
+@keyframes kVtBackIn { from { opacity: 0; transform: translateX(-32px); } }
+html[data-vt="close"]::view-transition-old(kith-panel) { animation: kVtCloseOut .24s ease-in both; }
+@keyframes kVtCloseOut { to { opacity: 0; transform: translateX(48px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+
+/* ---- Opening and leaving an LLM: the page slides like a panel ---- */
+html[data-vt="push"]::view-transition-old(root), html[data-vt="pop"]::view-transition-old(root) { animation: none; }
+html[data-vt="push"]::view-transition-new(root) { animation: kPushIn .42s cubic-bezier(.2,.8,.2,1) both; }
+html[data-vt="pop"]::view-transition-old(root) { animation: kPopOut .36s cubic-bezier(.4,0,.6,1) both; z-index: 2; }
+html[data-vt="pop"]::view-transition-new(root) { animation: none; }
+html[data-vt="push"]::view-transition-group(kith-map), html[data-vt="push"]::view-transition-group(kith-panel),
+html[data-vt="pop"]::view-transition-group(kith-map), html[data-vt="pop"]::view-transition-group(kith-panel) { animation: none; }
+html[data-vt="push"] .k-map, html[data-vt="push"] #k-panel, html[data-vt="pop"] .k-map, html[data-vt="pop"] #k-panel { view-transition-name: none; }
+@keyframes kPushIn { from { transform: translateX(100%); } }
+@keyframes kPopOut { to { transform: translateX(100%); } }
+
+/* Pinned actions column: a soft edge shows when the table scrolls under it. */
+.k-table-scroll td.k-sticky-end { box-shadow: -12px 0 12px -12px rgba(17,17,17,.18); }
+
+/* ---- sheets (source viewer, compose, call, document, forms) ---- */
+.k-sheet { position: fixed; inset: 0; z-index: 80; }
+.k-sheet-scrim { position: absolute; inset: 0; background: rgba(17,17,17,.24); animation: k-fade .2s ease both; }
+.k-sheet aside { animation: k-sheet-in .32s cubic-bezier(.2,.8,.2,1) both; }
+.k-sheet.k-still .k-sheet-scrim, .k-sheet.k-still aside { animation: none; }
+.k-sheet.k-out .k-sheet-scrim { animation: k-fade .2s ease reverse both; }
+.k-sheet.k-out aside { animation: k-sheet-in .22s cubic-bezier(.4,0,.6,1) reverse both; }
+@keyframes k-fade { from { opacity: 0; } }
+@keyframes k-sheet-in { from { transform: translateX(40px); opacity: 0; } }
+.k-src-in { animation: k-src-in .32s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes k-src-in { from { opacity: 0; transform: translateY(6px) scale(.96); } }
+@media (prefers-reduced-motion: reduce) { .k-sheet aside, .k-sheet-scrim, .k-src-in { animation: none !important; } }
+
+/* Question pill: secondary text until hovered, then ink. */
+.k-pill.k-q:hover { color: #111111 !important; border-color: #C9C1B2 !important; }
+html[data-theme="dark"] .k-pill.k-q:hover { color: #F1EEE9 !important; }
